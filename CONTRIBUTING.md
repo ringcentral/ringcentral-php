@@ -21,6 +21,41 @@ $ composer phar         # this is only for CI
 $ composer coveralls    # this is only for CI
 ```
 
+## Run the OAuth smoke tests
+
+After installing the dependencies, export `RINGCENTRAL_SERVER_URL`,
+`RINGCENTRAL_CLIENT_ID`, and `RINGCENTRAL_CLIENT_SECRET` for an app configured for
+the grant you are testing and authorized to read account details. Each test
+requests an access token and checks that `GET /restapi/v2/accounts/~` returns an
+account ID, then prints the account response as JSON. A failed check exits with
+status 1.
+
+### Client credentials
+
+```sh
+php api-test/client-credentials-smoke.php
+```
+
+### JWT
+
+Export `RINGCENTRAL_JWT` with the JWT for the user you want to authenticate.
+
+```sh
+php api-test/jwt-smoke.php
+```
+
+### Authorization code
+
+Register `http://localhost:5000/oauth2callback` as a redirect URI for the app, or
+set `RINGCENTRAL_REDIRECT_URI` to another registered HTTP loopback URI with an
+explicit port. Run the test, then open the URL printed in your terminal and
+authorize the app. The test uses PKCE and waits up to five minutes for the
+browser callback.
+
+```sh
+php api-test/auth-code-smoke.php
+```
+
 # Links
 
 - https://github.com/zendframework/zend-diactoros
