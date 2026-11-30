@@ -4,11 +4,13 @@ namespace RingCentral\SDK\Platform;
 
 use Exception;
 use GuzzleHttp\Psr7\Uri;
+use InvalidArgumentException;
 use Psr\Http\Message\RequestInterface;
 use RingCentral\SDK\Http\ApiException;
 use RingCentral\SDK\Http\ApiResponse;
 use RingCentral\SDK\Http\Client;
 use RingCentral\SDK\SDK;
+use UnexpectedValueException;
 
 class Platform
 {
@@ -204,9 +206,9 @@ class Platform
     }
 
     /**
-     * @param string $username
-     * @param string $extension
-     * @param string $password
+     * Pass an empty options array to authenticate using the SDK's client ID and secret.
+     * Call login([]) again when a client credentials access token expires.
+     * @param array|string $options Login options or the username for legacy password login.
      * @return ApiResponse
      * @throws Exception    If it fails to retrieve/parse JSON data from he response.
      * @throws ApiException If there is an issue with the token request.
@@ -221,37 +223,48 @@ class Platform
             ];
         }
 
-        $response = !empty($options['code']) ? $this->requestToken(
-            self::TOKEN_ENDPOINT,
-            [
-
+        $clientCredentials = $options === [];
+        if ($clientCredentials) {
+            if (empty($this->_clientId) || empty($this->_clientSecret)) {
+                throw new InvalidArgumentException('Client credentials login requires a client ID and client secret');
+            }
+            $body = ['grant_type' => 'client_credentials'];
+        } elseif (!empty($options['code'])) {
+            $body = [
                 'grant_type' => 'authorization_code',
                 'code' => $options['code'],
                 'redirect_uri' => $options['redirectUri'],
                 'access_token_ttl' => self::ACCESS_TOKEN_TTL,
                 'refresh_token_ttl' => self::REFRESH_TOKEN_TTL
-
-            ] + (!empty($options['codeVerifier']) ? ['code_verifier' => $options['codeVerifier']] : [])
-
-        ) : (!empty($options['jwt']) ? $this->requestToken(self::TOKEN_ENDPOINT, [
-
+            ] + (!empty($options['codeVerifier']) ? ['code_verifier' => $options['codeVerifier']] : []);
+        } elseif (!empty($options['jwt'])) {
+            $body = [
                 'grant_type' => 'urn:ietf:params:oauth:grant-type:jwt-bearer',
                 'assertion' => $options['jwt'],
                 'access_token_ttl' => self::ACCESS_TOKEN_TTL,
                 'refresh_token_ttl' => self::REFRESH_TOKEN_TTL
+            ];
+        } else {
+            $body = [
+                'grant_type' => 'password',
+                'username' => $options['username'],
+                'extension' => $options['extension'] ? $options['extension'] : null,
+                'password' => $options['password'],
+                'access_token_ttl' => self::ACCESS_TOKEN_TTL,
+                'refresh_token_ttl' => self::REFRESH_TOKEN_TTL
+            ];
+        }
 
-            ]) : $this->requestToken(self::TOKEN_ENDPOINT, [
-
-                        'grant_type' => 'password',
-                        'username' => $options['username'],
-                        'extension' => $options['extension'] ? $options['extension'] : null,
-                        'password' => $options["password"],
-                        'access_token_ttl' => self::ACCESS_TOKEN_TTL,
-                        'refresh_token_ttl' => self::REFRESH_TOKEN_TTL
-
-                    ]));
-
-        $this->_auth->setData($response->jsonArray());
+        $response = $this->requestToken(self::TOKEN_ENDPOINT, $body);
+        $data = $response->jsonArray();
+        if ($clientCredentials) {
+            if (!is_array($data) || empty($data['access_token']) || !is_string($data['access_token'])) {
+                throw new UnexpectedValueException('Malformed OAuth response: missing access token');
+            }
+            // Clear any user credentials before storing the application token.
+            $this->_auth->reset();
+        }
+        $this->_auth->setData($data);
 
         return $response;
 

@@ -1,7 +1,29 @@
 <?php
 
 try {
-    require(__DIR__ . '/dist/ringcentral.phar');
+    $archive = __DIR__ . '/dist/ringcentral.phar';
+    if (($argv[1] ?? null) === '--with-composer') {
+        $autoload = __DIR__ . '/vendor/autoload.php';
+        if (!is_file($autoload)) {
+            return;
+        }
+
+        require $autoload;
+        $request = new ReflectionClass(\GuzzleHttp\Psr7\Request::class);
+        require $archive;
+        $response = new ReflectionClass(\GuzzleHttp\Psr7\Response::class);
+        $sdk = new ReflectionClass(\RingCentral\SDK\SDK::class);
+        if (
+            dirname($request->getFileName()) !== dirname($response->getFileName())
+            || strpos($sdk->getFileName(), 'phar://') !== 0
+        ) {
+            throw new RuntimeException('The PHAR did not preserve the application dependency autoloader.');
+        }
+        print 'PHAR loaded with the application Composer autoloader' . PHP_EOL;
+        return;
+    }
+
+    require $archive;
 
     $sdk = new RingCentral\SDK\SDK('xxx', 'xxx', 'https://platform.ringcentral.com');
 

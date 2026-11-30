@@ -2,19 +2,32 @@
 
 use GuzzleHttp\Psr7\Request;
 use RingCentral\SDK\Mocks\Mock;
+use RingCentral\SDK\Platform\Platform;
 use RingCentral\SDK\SDK;
 use RingCentral\SDK\Test\TestCase;
 
 class PlatformTest extends TestCase
 {
 
+    public function testLoginSignatureRemainsCompatibleWithSubclasses()
+    {
+        $login = new \ReflectionMethod(Platform::class, 'login');
+        $this->assertSame(1, $login->getNumberOfRequiredParameters());
+    }
+
     public function testLogin()
     {
+        $platform = $this->getSDK([$this->authenticationMock()], false)->platform();
+        $request = $platform->login(['jwt' => 'jwt'])->request();
+        parse_str((string) $request->getBody(), $form);
 
-        $sdk = $this->getSDK();
-        $authData = $sdk->platform()->auth()->data();
-        $this->assertTrue(!empty($authData['access_token']));
-
+        $this->assertSame([
+            'grant_type' => 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+            'assertion' => 'jwt',
+            'access_token_ttl' => '3600',
+            'refresh_token_ttl' => '604800'
+        ], $form);
+        $this->assertSame('ACCESS_TOKEN', $platform->auth()->accessToken());
     }
 
     public function testLoginWithPassword()
@@ -25,9 +38,98 @@ class PlatformTest extends TestCase
             ],
             false
         );
-        $sdk->platform()->login('username', 'extension', 'password');
-        $authData = $sdk->platform()->auth()->data();
-        $this->assertTrue(!empty($authData['access_token']));
+        $platform = $sdk->platform();
+        $request = $platform->login('username', 'extension', 'password')->request();
+        parse_str((string) $request->getBody(), $form);
+
+        $this->assertSame([
+            'grant_type' => 'password',
+            'username' => 'username',
+            'extension' => 'extension',
+            'password' => 'password',
+            'access_token_ttl' => '3600',
+            'refresh_token_ttl' => '604800'
+        ], $form);
+        $this->assertSame('ACCESS_TOKEN', $platform->auth()->accessToken());
+    }
+
+    public function testLoginWithAuthorizationCode()
+    {
+        $platform = $this->getSDK([$this->authenticationMock(), $this->authenticationMock()], false)->platform();
+        $options = ['code' => 'auth+code', 'redirectUri' => 'https://example.com/callback'];
+        $expected = [
+            'grant_type' => 'authorization_code',
+            'code' => $options['code'],
+            'redirect_uri' => $options['redirectUri'],
+            'access_token_ttl' => '3600',
+            'refresh_token_ttl' => '604800'
+        ];
+
+        $request = $platform->login($options)->request();
+        parse_str((string) $request->getBody(), $form);
+        $this->assertSame($expected, $form);
+
+        $request = $platform->login($options + ['codeVerifier' => 'verifier', 'jwt' => 'jwt'])->request();
+        parse_str((string) $request->getBody(), $form);
+        $this->assertSame($expected + ['code_verifier' => 'verifier'], $form);
+        $this->assertSame('ACCESS_TOKEN', $platform->auth()->accessToken());
+    }
+
+    public function testLoginWithClientCredentials()
+    {
+        $platform = $this->getSDK([
+            $this->createResponse('POST', '/restapi/oauth/token', [
+                'access_token' => 'APP_TOKEN',
+                'token_type' => 'Bearer',
+                'expires_in' => 3600
+            ]),
+            $this->createResponse('GET', '/restapi/v2/accounts/~', ['id' => '123'])
+        ])->platform();
+        $auth = $platform->auth();
+        $this->assertTrue($auth->refreshTokenValid());
+
+        $request = $platform->login([])->request();
+
+        $this->assertSame('POST', $request->getMethod());
+        $this->assertSame('https://whatever/restapi/oauth/token', (string) $request->getUri());
+        $this->assertSame('Basic ' . base64_encode('whatever:whatever'), $request->getHeaderLine('Authorization'));
+        $this->assertSame('application/x-www-form-urlencoded', $request->getHeaderLine('Content-Type'));
+        $this->assertSame('grant_type=client_credentials', (string) $request->getBody());
+        $this->assertTrue($platform->loggedIn());
+        $this->assertSame('APP_TOKEN', $auth->accessToken());
+        $this->assertSame('', $auth->refreshToken());
+        $this->assertFalse($auth->refreshTokenValid());
+        $this->assertSame('', $auth->data()['owner_id']);
+
+        $account = $platform->get('/restapi/v2/accounts/~');
+        $this->assertSame('Bearer APP_TOKEN', $account->request()->getHeaderLine('Authorization'));
+        $this->assertSame('123', $account->jsonArray()['id']);
+    }
+
+    public function testClientCredentialsLoginRequiresClientSecret()
+    {
+        $sdk = new SDK('clientId', '', 'https://whatever', '', '', $this->createGuzzle());
+
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Client credentials login requires a client ID and client secret');
+        $sdk->platform()->login([]);
+    }
+
+    public function testMalformedClientCredentialsResponsePreservesExistingTokens()
+    {
+        $platform = $this->getSDK([
+            $this->createResponse('POST', '/restapi/oauth/token', ['expires_in' => 3600])
+        ])->platform();
+        $original = $platform->auth()->data();
+
+        try {
+            $platform->login([]);
+            $this->fail('Expected the token response to be rejected');
+        } catch (\UnexpectedValueException $error) {
+            $this->assertSame('Malformed OAuth response: missing access token', $error->getMessage());
+        }
+
+        $this->assertSame($original, $platform->auth()->data());
     }
 
     public function testRefreshWithOutdatedToken()
