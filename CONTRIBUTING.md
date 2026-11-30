@@ -30,10 +30,19 @@ requests an access token and checks that `GET /restapi/v2/accounts/~` returns an
 account ID, then prints the account response as JSON. A failed check exits with
 status 1.
 
+Add `--test-renewal` to any smoke test command to simulate expiry. The test
+verifies that exactly one token exchange uses the expected grant and the next
+lookup returns the same account ID. JWT and authorization code require a valid
+refresh token from the initial login.
+
 ### Client credentials
 
 ```sh
 php api-test/client-credentials-smoke.php
+```
+
+```sh
+php api-test/client-credentials-smoke.php --test-renewal
 ```
 
 ### JWT
@@ -42,6 +51,7 @@ Export `RINGCENTRAL_JWT` with the JWT for the user you want to authenticate.
 
 ```sh
 php api-test/jwt-smoke.php
+php api-test/jwt-smoke.php --test-renewal
 ```
 
 ### Authorization code
@@ -54,6 +64,7 @@ browser callback.
 
 ```sh
 php api-test/auth-code-smoke.php
+php api-test/auth-code-smoke.php --test-renewal
 ```
 
 # Links

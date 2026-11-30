@@ -143,12 +143,8 @@ class Platform
     }
 
     /**
-     * This function has mixed purposes. On the face of it, it can used to return a boolean value which represents
-     * whether or not the platform has been configured with valid authentication tokens.
-     * However, it also does much more than that. If the access token is expired BUT the refresh token is valid, then
-     * this function takes it upon itself to use that refresh token to automatically request brand new tokens, which it
-     * then sets and uses.
-     * @return bool True if the access token is value OR it is able to request new tokens successfully, otherwise false
+     * Checks the access token and attempts to renew it when it has expired.
+     * @return bool True if the access token is valid or can be renewed.
      */
     public function loggedIn()
     {
@@ -207,7 +203,6 @@ class Platform
 
     /**
      * Pass an empty options array to authenticate using the SDK's client ID and secret.
-     * Call login([]) again when a client credentials access token expires.
      * @param array|string $options Login options or the username for legacy password login.
      * @return ApiResponse
      * @throws Exception    If it fails to retrieve/parse JSON data from he response.
@@ -223,13 +218,11 @@ class Platform
             ];
         }
 
-        $clientCredentials = $options === [];
-        if ($clientCredentials) {
-            if (empty($this->_clientId) || empty($this->_clientSecret)) {
-                throw new InvalidArgumentException('Client credentials login requires a client ID and client secret');
-            }
-            $body = ['grant_type' => 'client_credentials'];
-        } elseif (!empty($options['code'])) {
+        if ($options === []) {
+            return $this->requestClientCredentialsToken();
+        }
+
+        if (!empty($options['code'])) {
             $body = [
                 'grant_type' => 'authorization_code',
                 'code' => $options['code'],
@@ -256,28 +249,30 @@ class Platform
         }
 
         $response = $this->requestToken(self::TOKEN_ENDPOINT, $body);
-        $data = $response->jsonArray();
-        if ($clientCredentials) {
-            if (!is_array($data) || empty($data['access_token']) || !is_string($data['access_token'])) {
-                throw new UnexpectedValueException('Malformed OAuth response: missing access token');
-            }
-            // Clear any user credentials before storing the application token.
-            $this->_auth->reset();
-        }
-        $this->_auth->setData($data);
+        $this->_auth->setData($response->jsonArray());
 
         return $response;
 
     }
 
     /**
-     * Attempt to request new access and refresh tokens using the existing refresh token.
+     * Request new tokens using the existing refresh token or the client credentials grant.
      * @return ApiResponse
      * @throws Exception    If it fails to retrieve/parse JSON data from he response.
      * @throws ApiException If the existing refresh token is invalid or there is an issue with the request.
      */
     public function refresh()
     {
+
+        if ($this->_auth->isClientCredentials()) {
+            try {
+                return $this->requestClientCredentialsToken();
+            } catch (Exception $error) {
+                // Keep the grant so a later request can retry the exchange.
+                $this->_auth->reset()->setData(['grant_type' => Auth::CLIENT_CREDENTIALS_GRANT]);
+                throw $error;
+            }
+        }
 
         if (!$this->_auth->refreshTokenValid()) {
             throw new ApiException(null, new Exception('Refresh token has expired'));
@@ -357,6 +352,22 @@ class Platform
      */
     public function sendRequest(RequestInterface $request, $options = [])
     {
+
+        $prepared = $this->inflateRequest($request, $options);
+        try {
+            return $this->_client->send($prepared);
+        } catch (ApiException $error) {
+            if ($error->getCode() !== 401 || !empty($options['skipAuthCheck']) || !$this->_auth->isClientCredentials()) {
+                throw $error;
+            }
+
+            if ($prepared->getHeaderLine('Authorization') === $this->authHeader()) {
+                $this->_auth->setData(['expire_time' => time() - 1]);
+            }
+            if (!$prepared->getBody()->isSeekable()) {
+                throw $error;
+            }
+        }
 
         return $this->_client->send($this->inflateRequest($request, $options));
 
@@ -463,6 +474,24 @@ class Platform
             $this->_client->createRequest('DELETE', $url, $queryParameters, $body, $headers),
             $options
         );
+    }
+
+    private function requestClientCredentialsToken()
+    {
+        if (empty($this->_clientId) || empty($this->_clientSecret)) {
+            throw new InvalidArgumentException('Client credentials login requires a client ID and client secret');
+        }
+
+        $response = $this->requestToken(self::TOKEN_ENDPOINT, ['grant_type' => Auth::CLIENT_CREDENTIALS_GRANT]);
+        $data = $response->jsonArray();
+        if (!is_array($data) || empty($data['access_token']) || !is_string($data['access_token'])) {
+            throw new UnexpectedValueException('Malformed OAuth response: missing access token');
+        }
+
+        $data['grant_type'] = Auth::CLIENT_CREDENTIALS_GRANT;
+        $this->_auth->reset()->setData($data);
+
+        return $response;
     }
 
     /**

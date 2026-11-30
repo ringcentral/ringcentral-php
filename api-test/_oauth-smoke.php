@@ -1,7 +1,11 @@
 <?php
 
 use GuzzleHttp\Client;
+use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Middleware;
+use Psr\Http\Message\RequestInterface;
 use RingCentral\SDK\Http\ApiException;
+use RingCentral\SDK\Platform\Platform;
 use RingCentral\SDK\SDK;
 
 function failOAuthSmoke(string $message): void
@@ -10,8 +14,12 @@ function failOAuthSmoke(string $message): void
     exit(1);
 }
 
-function runOAuthSmoke(string $flow, callable $login, array $extraRequired = []): void
-{
+function runOAuthSmoke(
+    string $flow,
+    callable $login,
+    array $extraRequired = [],
+    string $renewalGrant = 'refresh_token'
+): void {
     $required = array_merge(
         ['RINGCENTRAL_SERVER_URL', 'RINGCENTRAL_CLIENT_ID', 'RINGCENTRAL_CLIENT_SECRET'],
         $extraRequired
@@ -36,7 +44,23 @@ function runOAuthSmoke(string $flow, callable $login, array $extraRequired = [])
 
     $operation = "$flow login";
     try {
-        $client = new Client(['timeout' => 30, 'allow_redirects' => false]);
+        $httpOptions = ['timeout' => 30, 'allow_redirects' => false];
+        $testRenewal = in_array('--test-renewal', $_SERVER['argv'] ?? [], true);
+        $tokenGrants = [];
+        if ($testRenewal) {
+            $handler = HandlerStack::create();
+            $handler->push(Middleware::tap(static function (RequestInterface $request) use (&$tokenGrants) {
+                if ($request->getMethod() === 'POST' && $request->getUri()->getPath() === Platform::TOKEN_ENDPOINT) {
+                    $body = $request->getBody();
+                    $position = $body->tell();
+                    parse_str((string) $body, $form);
+                    $body->seek($position);
+                    $tokenGrants[] = $form['grant_type'] ?? null;
+                }
+            }));
+            $httpOptions['handler'] = $handler;
+        }
+        $client = new Client($httpOptions);
         $sdk = new SDK(
             $config['RINGCENTRAL_CLIENT_ID'],
             $config['RINGCENTRAL_CLIENT_SECRET'],
@@ -49,8 +73,33 @@ function runOAuthSmoke(string $flow, callable $login, array $extraRequired = [])
         $login($platform, $config);
 
         $operation = 'Account lookup';
-        $response = $platform->get('/restapi/v2/accounts/~');
+        $accountPath = '/restapi/v2/accounts/~';
+        $response = $platform->get($accountPath);
         $account = $response->json();
+        if (!is_object($account) || empty($account->id)) {
+            failOAuthSmoke('The account response did not contain an account ID.');
+        }
+
+        $status = $response->response()->getStatusCode();
+        echo "$flow login succeeded. Account lookup returned HTTP $status with an account ID.\n";
+        echo $response->text() . PHP_EOL;
+
+        if ($testRenewal) {
+            $operation = "$flow renewal";
+            $auth = $platform->auth();
+            if ($renewalGrant === 'refresh_token' && (!$auth->refreshToken() || !$auth->refreshTokenValid())) {
+                failOAuthSmoke("$flow login must return a valid refresh token to test renewal.");
+            }
+            $tokenGrants = [];
+            $auth->setData(['expire_time' => time() - 1]);
+            $renewedResponse = $platform->get($accountPath);
+            $renewedAccount = $renewedResponse->json();
+            if ($tokenGrants !== [$renewalGrant] || ($renewedAccount->id ?? null) !== $account->id) {
+                failOAuthSmoke("Expected one $renewalGrant exchange and the same account after simulating expiry.");
+            }
+            $status = $renewedResponse->response()->getStatusCode();
+            echo "HTTP $status. Automatic $flow renewal succeeded.\n";
+        }
     } catch (ApiException $error) {
         $apiResponse = $error->apiResponse();
         $httpResponse = $apiResponse ? $apiResponse->response() : null;
@@ -59,12 +108,4 @@ function runOAuthSmoke(string $flow, callable $login, array $extraRequired = [])
     } catch (Throwable $error) {
         failOAuthSmoke("$operation failed (" . get_class($error) . ').');
     }
-
-    if (!is_object($account) || empty($account->id)) {
-        failOAuthSmoke('The account response did not contain an account ID.');
-    }
-
-    $status = $response->response()->getStatusCode();
-    echo "$flow login succeeded. Account lookup returned HTTP $status with an account ID.\n";
-    echo $response->text() . PHP_EOL;
 }
