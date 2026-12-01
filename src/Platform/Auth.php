@@ -4,6 +4,11 @@ namespace RingCentral\SDK\Platform;
 
 class Auth
 {
+    const CLIENT_CREDENTIALS_GRANT = 'client_credentials';
+
+    /** @var bool */
+    private $clientCredentials;
+
     /** @var string */
     protected $token_type;
 
@@ -40,9 +45,8 @@ class Auth
     }
 
     /**
-     * Set the auth data using the provided data array.
-     * Only updates provided fields i.e. any field not provided does NOT get reset.
-     * Does nothing if an empty array is provided. Use reset() if you with to clear existing data.
+     * Merge the provided auth fields. Use reset() to clear existing data.
+     * Include grant_type to retain client credentials renewal when replacing an access token.
      *
      * @param array $data Any auth data to set.
      *
@@ -56,6 +60,10 @@ class Auth
         }
 
         // Misc
+
+        if (array_key_exists('grant_type', $data) || !empty($data['access_token'])) {
+            $this->clientCredentials = ($data['grant_type'] ?? null) === self::CLIENT_CREDENTIALS_GRANT;
+        }
 
         if (!empty($data['token_type'])) {
             $this->token_type = $data['token_type'];
@@ -113,6 +121,7 @@ class Auth
     public function reset()
     {
 
+        $this->clientCredentials = false;
         $this->token_type = '';
 
         $this->access_token = '';
@@ -138,7 +147,7 @@ class Auth
     public function data()
     {
 
-        return [
+        $data = [
             'token_type'                => $this->token_type,
             'access_token'              => $this->access_token,
             'expires_in'                => $this->expires_in,
@@ -150,6 +159,17 @@ class Auth
             'owner_id'                  => $this->owner_id,
         ];
 
+        if ($this->clientCredentials) {
+            $data['grant_type'] = self::CLIENT_CREDENTIALS_GRANT;
+        }
+
+        return $data;
+
+    }
+
+    public function isClientCredentials()
+    {
+        return $this->clientCredentials;
     }
 
     /**

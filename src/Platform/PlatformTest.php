@@ -1,6 +1,7 @@
 <?php
 
 use GuzzleHttp\Psr7\Request;
+use RingCentral\SDK\Http\ApiException;
 use RingCentral\SDK\Mocks\Mock;
 use RingCentral\SDK\Platform\Platform;
 use RingCentral\SDK\SDK;
@@ -78,11 +79,7 @@ class PlatformTest extends TestCase
     public function testLoginWithClientCredentials()
     {
         $platform = $this->getSDK([
-            $this->createResponse('POST', '/restapi/oauth/token', [
-                'access_token' => 'APP_TOKEN',
-                'token_type' => 'Bearer',
-                'expires_in' => 3600
-            ]),
+            $this->appTokenResponse('APP_TOKEN'),
             $this->createResponse('GET', '/restapi/v2/accounts/~', ['id' => '123'])
         ])->platform();
         $auth = $platform->auth();
@@ -100,6 +97,7 @@ class PlatformTest extends TestCase
         $this->assertSame('', $auth->refreshToken());
         $this->assertFalse($auth->refreshTokenValid());
         $this->assertSame('', $auth->data()['owner_id']);
+        $this->assertSame('client_credentials', $auth->data()['grant_type']);
 
         $account = $platform->get('/restapi/v2/accounts/~');
         $this->assertSame('Bearer APP_TOKEN', $account->request()->getHeaderLine('Authorization'));
@@ -130,6 +128,103 @@ class PlatformTest extends TestCase
         }
 
         $this->assertSame($original, $platform->auth()->data());
+    }
+
+    public function testRenewsExpiredClientCredentialsFromSavedAuth()
+    {
+        $original = $this->getSDK([$this->appTokenResponse('APP_TOKEN')], false)->platform();
+        $original->login([]);
+        $original->auth()->setData(['expire_time' => time() - 1]);
+        $savedAuth = json_decode(json_encode($original->auth()->data()), true);
+
+        $platform = $this->getSDK([
+            function (Request $request) {
+                $this->assertSame('/restapi/oauth/token', $request->getUri()->getPath());
+                $this->assertSame('Basic ' . base64_encode('whatever:whatever'), $request->getHeaderLine('Authorization'));
+                $this->assertSame('grant_type=client_credentials', (string) $request->getBody());
+                return $this->appTokenResponse('RENEWED_APP_TOKEN');
+            },
+            $this->createResponse('GET', '/account', ['id' => '123']),
+            $this->createResponse('GET', '/account', ['id' => '123'])
+        ], false)->platform();
+        $platform->auth()->setData($savedAuth);
+
+        $this->assertSame('Bearer RENEWED_APP_TOKEN', $platform->get('/account')->request()->getHeaderLine('Authorization'));
+        $this->assertSame('Bearer RENEWED_APP_TOKEN', $platform->get('/account')->request()->getHeaderLine('Authorization'));
+        $this->assertSame('client_credentials', $platform->auth()->data()['grant_type']);
+        $this->assertFalse($platform->auth()->refreshTokenValid());
+    }
+
+    public function testRetriesClientCredentialsRequestAfterUnauthorized()
+    {
+        $platform = $this->getSDK([
+            $this->appTokenResponse('APP_TOKEN'),
+            function (Request $request) {
+                $this->assertSame('Bearer APP_TOKEN', $request->getHeaderLine('Authorization'));
+                return $this->createResponse('GET', '/account', ['message' => 'Unauthorized'], 401);
+            },
+            $this->appTokenResponse('RENEWED_APP_TOKEN'),
+            $this->createResponse('GET', '/account', ['id' => '123'])
+        ], false)->platform();
+        $platform->login([]);
+
+        $response = $platform->get('/account');
+        $this->assertSame('123', $response->json()->id);
+        $this->assertSame('Bearer RENEWED_APP_TOKEN', $response->request()->getHeaderLine('Authorization'));
+    }
+
+    public function testRenewalFailurePreservesGrantForNextRequest()
+    {
+        $platform = $this->getSDK([
+            $this->appTokenResponse('APP_TOKEN'),
+            $this->createResponse('POST', '/restapi/oauth/token', ['message' => 'Invalid client'], 401),
+            $this->appTokenResponse('RENEWED_APP_TOKEN'),
+            $this->createResponse('GET', '/account', ['id' => '123'])
+        ], false)->platform();
+        $platform->login([]);
+        $platform->auth()->setData(['expire_time' => time() - 1]);
+
+        try {
+            $platform->get('/account');
+            $this->fail('Expected the token exchange to fail');
+        } catch (ApiException $error) {
+            $this->assertSame(401, $error->getCode());
+        }
+
+        $this->assertSame('client_credentials', $platform->auth()->data()['grant_type']);
+        $this->assertSame('', $platform->auth()->accessToken());
+        $this->assertSame('Bearer RENEWED_APP_TOKEN', $platform->get('/account')->request()->getHeaderLine('Authorization'));
+    }
+
+    public function testRefreshUsesNewGrantAfterSwitchingLogin()
+    {
+        $platform = $this->getSDK([
+            $this->appTokenResponse('APP_TOKEN'),
+            $this->appTokenResponse('RENEWED_APP_TOKEN'),
+            $this->authenticationMock(),
+            $this->refreshMock()
+        ], false)->platform();
+        $platform->login([]);
+
+        $response = $platform->refresh();
+        $this->assertSame('grant_type=client_credentials', (string) $response->request()->getBody());
+        $this->assertSame('RENEWED_APP_TOKEN', $platform->auth()->accessToken());
+
+        $platform->login(['jwt' => 'jwt']);
+        $this->assertArrayNotHasKey('grant_type', $platform->auth()->data());
+        $response = $platform->refresh();
+        parse_str((string) $response->request()->getBody(), $body);
+        $this->assertSame('refresh_token', $body['grant_type']);
+        $this->assertSame('REFRESH_TOKEN', $body['refresh_token']);
+    }
+
+    private function appTokenResponse($token)
+    {
+        return $this->createResponse('POST', '/restapi/oauth/token', [
+            'access_token' => $token,
+            'token_type' => 'Bearer',
+            'expires_in' => 3600
+        ]);
     }
 
     public function testRefreshWithOutdatedToken()

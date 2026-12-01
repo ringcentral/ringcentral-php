@@ -117,13 +117,18 @@ $platform->login([]);
 $account = $platform->get('/restapi/v2/accounts/~')->jsonArray();
 ```
 
-Call `login([])` again when the client credentials access token expires. This grant
-does not issue a refresh token.
+When the access token expires, the SDK automatically repeats the client
+credentials exchange on the next authenticated request. Call `refresh()` to
+request a new token immediately. This grant does not issue a refresh token.
+If a request gets HTTP 401, the SDK renews the token and retries once when the
+request body can be rewound.
+If you restore client credentials auth data saved by an earlier SDK version,
+call `login([])` once to enable automatic renewal.
 
 ### Authentication lifecycle
 
-The Platform class refreshes an expired access token when a valid refresh token
-is available. You can save authentication between requests in CGI mode:
+The Platform class renews an expired access token using a valid refresh token
+or the client credentials grant. You can save authentication between requests in CGI mode:
 
 ```php
 // when application is going to be stopped
@@ -133,9 +138,8 @@ file_put_contents($file, json_encode($rcsdk->platform()->auth()->data(), JSON_PR
 $rcsdk->platform()->auth()->setData(json_decode(file_get_contents($file), true));
 ```
 
-**Important!** You have to manually maintain synchronization of SDK's between requests if you share authentication.
-When two simultaneous requests will perform refresh, only one will succeed. One of the solutions would be to have
-semaphor and pause other pending requests while one of them is performing refresh.
+If requests share a refresh token, synchronize renewal and save the updated auth
+data so each refresh token is used only once.
 
 ## Performing API call
 
