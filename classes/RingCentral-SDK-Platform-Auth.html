@@ -611,6 +611,19 @@
 
 
 
+<h4 id="toc-constants">
+    Constants
+    <a href="classes/RingCentral-SDK-Platform-Auth.html#toc-constants" class="headerlink"><i class="fas fa-link"></i></a>
+
+</h4>
+<dl class="phpdocumentor-table-of-contents">
+            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
+    <a class="" href="classes/RingCentral-SDK-Platform-Auth.html#constant_CLIENT_CREDENTIALS_GRANT">CLIENT_CREDENTIALS_GRANT</a>
+    <span>
+        &nbsp;: mixed&nbsp;= &#039;client_credentials&#039;                            </span>
+</dt>
+
+    </dl>
 
 
 <h4 id="toc-properties">
@@ -673,6 +686,12 @@
                         &nbsp;: string            </span>
 </dt>
 
+            <dt class="phpdocumentor-table-of-contents__entry -property -private">
+    <a class="" href="classes/RingCentral-SDK-Platform-Auth.html#property_clientCredentials">$clientCredentials</a>
+    <span>
+                        &nbsp;: bool            </span>
+</dt>
+
     </dl>
 
 <h4 id="toc-methods">
@@ -710,6 +729,12 @@
 <dd>Get all auth data.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/RingCentral-SDK-Platform-Auth.html#method_isClientCredentials">isClientCredentials()</a>
+    <span>
+                                &nbsp;: mixed    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/RingCentral-SDK-Platform-Auth.html#method_refreshToken">refreshToken()</a>
     <span>
                                 &nbsp;: string    </span>
@@ -735,7 +760,7 @@
     <span>
                                 &nbsp;: $this    </span>
 </dt>
-<dd>Set the auth data using the provided data array.</dd>
+<dd>Merge the provided auth fields. Use reset() to clear existing data.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/RingCentral-SDK-Platform-Auth.html#method_tokenType">tokenType()</a>
@@ -749,6 +774,43 @@
 
 
         
+    <section class="phpdocumentor-constants">
+        <h3 class="phpdocumentor-elements__header" id="constants">
+            Constants
+            <a href="classes/RingCentral-SDK-Platform-Auth.html#constants" class="headerlink"><i class="fas fa-link"></i></a>
+
+        </h3>
+                    <article class="phpdocumentor-element -constant -public ">
+    <h4 class="phpdocumentor-element__name" id="constant_CLIENT_CREDENTIALS_GRANT">
+        CLIENT_CREDENTIALS_GRANT
+        <a href="classes/RingCentral-SDK-Platform-Auth.html#constant_CLIENT_CREDENTIALS_GRANT" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Auth.php"><a href="files/src-platform-auth.html"><abbr title="src/Platform/Auth.php">Auth.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">7</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">CLIENT_CREDENTIALS_GRANT</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;client_credentials&#039;</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+            </section>
 
         
     <section class="phpdocumentor-properties">
@@ -774,7 +836,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Auth.php"><a href="files/src-platform-auth.html"><abbr title="src/Platform/Auth.php">Auth.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">11</span>
+    <span class="phpdocumentor-element-found-in__line">16</span>
 
     </aside>
 
@@ -811,7 +873,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Auth.php"><a href="files/src-platform-auth.html"><abbr title="src/Platform/Auth.php">Auth.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">17</span>
+    <span class="phpdocumentor-element-found-in__line">22</span>
 
     </aside>
 
@@ -848,7 +910,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Auth.php"><a href="files/src-platform-auth.html"><abbr title="src/Platform/Auth.php">Auth.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">14</span>
+    <span class="phpdocumentor-element-found-in__line">19</span>
 
     </aside>
 
@@ -885,7 +947,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Auth.php"><a href="files/src-platform-auth.html"><abbr title="src/Platform/Auth.php">Auth.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">32</span>
+    <span class="phpdocumentor-element-found-in__line">37</span>
 
     </aside>
 
@@ -922,7 +984,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Auth.php"><a href="files/src-platform-auth.html"><abbr title="src/Platform/Auth.php">Auth.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">20</span>
+    <span class="phpdocumentor-element-found-in__line">25</span>
 
     </aside>
 
@@ -959,7 +1021,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Auth.php"><a href="files/src-platform-auth.html"><abbr title="src/Platform/Auth.php">Auth.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">26</span>
+    <span class="phpdocumentor-element-found-in__line">31</span>
 
     </aside>
 
@@ -996,7 +1058,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Auth.php"><a href="files/src-platform-auth.html"><abbr title="src/Platform/Auth.php">Auth.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">23</span>
+    <span class="phpdocumentor-element-found-in__line">28</span>
 
     </aside>
 
@@ -1033,7 +1095,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Auth.php"><a href="files/src-platform-auth.html"><abbr title="src/Platform/Auth.php">Auth.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">29</span>
+    <span class="phpdocumentor-element-found-in__line">34</span>
 
     </aside>
 
@@ -1070,7 +1132,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Auth.php"><a href="files/src-platform-auth.html"><abbr title="src/Platform/Auth.php">Auth.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">8</span>
+    <span class="phpdocumentor-element-found-in__line">13</span>
 
     </aside>
 
@@ -1080,6 +1142,43 @@
         <span class="phpdocumentor-signature__visibility">protected</span>
             <span class="phpdocumentor-signature__type">string</span>
     <span class="phpdocumentor-signature__name">$token_type</span>
+    </code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -private
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_clientCredentials">
+        $clientCredentials
+        <a href="classes/RingCentral-SDK-Platform-Auth.html#property_clientCredentials" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Auth.php"><a href="files/src-platform-auth.html"><abbr title="src/Platform/Auth.php">Auth.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">10</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__type">bool</span>
+    <span class="phpdocumentor-signature__name">$clientCredentials</span>
     </code>
 
     
@@ -1112,7 +1211,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Auth.php"><a href="files/src-platform-auth.html"><abbr title="src/Platform/Auth.php">Auth.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">37</span>
+    <span class="phpdocumentor-element-found-in__line">42</span>
 
     </aside>
 
@@ -1147,7 +1246,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Auth.php"><a href="files/src-platform-auth.html"><abbr title="src/Platform/Auth.php">Auth.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">160</span>
+    <span class="phpdocumentor-element-found-in__line">180</span>
 
     </aside>
 
@@ -1186,7 +1285,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Auth.php"><a href="files/src-platform-auth.html"><abbr title="src/Platform/Auth.php">Auth.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">190</span>
+    <span class="phpdocumentor-element-found-in__line">210</span>
 
     </aside>
 
@@ -1229,7 +1328,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Auth.php"><a href="files/src-platform-auth.html"><abbr title="src/Platform/Auth.php">Auth.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">138</span>
+    <span class="phpdocumentor-element-found-in__line">147</span>
 
     </aside>
 
@@ -1264,6 +1363,40 @@
             -public
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_isClientCredentials">
+        isClientCredentials()
+        <a href="classes/RingCentral-SDK-Platform-Auth.html#method_isClientCredentials" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Auth.php"><a href="files/src-platform-auth.html"><abbr title="src/Platform/Auth.php">Auth.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">170</span>
+
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">isClientCredentials</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_refreshToken">
         refreshToken()
         <a href="classes/RingCentral-SDK-Platform-Auth.html#method_refreshToken" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1272,7 +1405,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Auth.php"><a href="files/src-platform-auth.html"><abbr title="src/Platform/Auth.php">Auth.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">170</span>
+    <span class="phpdocumentor-element-found-in__line">190</span>
 
     </aside>
 
@@ -1311,7 +1444,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Auth.php"><a href="files/src-platform-auth.html"><abbr title="src/Platform/Auth.php">Auth.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">200</span>
+    <span class="phpdocumentor-element-found-in__line">220</span>
 
     </aside>
 
@@ -1354,7 +1487,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Auth.php"><a href="files/src-platform-auth.html"><abbr title="src/Platform/Auth.php">Auth.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">113</span>
+    <span class="phpdocumentor-element-found-in__line">121</span>
 
     </aside>
 
@@ -1393,11 +1526,11 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Auth.php"><a href="files/src-platform-auth.html"><abbr title="src/Platform/Auth.php">Auth.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">51</span>
+    <span class="phpdocumentor-element-found-in__line">55</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">Set the auth data using the provided data array.</p>
+        <p class="phpdocumentor-summary">Merge the provided auth fields. Use reset() to clear existing data.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
@@ -1406,8 +1539,7 @@
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><p>Only updates provided fields i.e. any field not provided does NOT get reset.
-Does nothing if an empty array is provided. Use reset() if you with to clear existing data.</p>
+        <section class="phpdocumentor-description"><p>Include grant_type to retain client credentials renewal when replacing an access token.</p>
 </section>
 
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
@@ -1447,7 +1579,7 @@ Does nothing if an empty array is provided. Use reset() if you with to clear exi
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Auth.php"><a href="files/src-platform-auth.html"><abbr title="src/Platform/Auth.php">Auth.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">180</span>
+    <span class="phpdocumentor-element-found-in__line">200</span>
 
     </aside>
 
@@ -1486,10 +1618,17 @@ Does nothing if an empty array is provided. Use reset() if you with to clear exi
             <li class="phpdocumentor-on-this-page-section__title">Table Of Contents</li>
             <li>
                 <ul class="phpdocumentor-list -clean">
+                                        <li><a href="classes/RingCentral-SDK-Platform-Auth.html#toc-constants">Constants</a></li>
                                                             <li><a href="classes/RingCentral-SDK-Platform-Auth.html#toc-properties">Properties</a></li>
                                                             <li><a href="classes/RingCentral-SDK-Platform-Auth.html#toc-methods">Methods</a></li>
                                     </ul>
             </li>
+                            <li class="phpdocumentor-on-this-page-section__title">Constants</li>
+                <li>
+                    <ul class="phpdocumentor-list -clean">
+                                                    <li class=""><a href="classes/RingCentral-SDK-Platform-Auth.html#constant_CLIENT_CREDENTIALS_GRANT">CLIENT_CREDENTIALS_GRANT</a></li>
+                                            </ul>
+                </li>
             
                             <li class="phpdocumentor-on-this-page-section__title">Properties</li>
                 <li>
@@ -1503,6 +1642,7 @@ Does nothing if an empty array is provided. Use reset() if you with to clear exi
                                                     <li class=""><a href="classes/RingCentral-SDK-Platform-Auth.html#property_refresh_token_expires_in">$refresh_token_expires_in</a></li>
                                                     <li class=""><a href="classes/RingCentral-SDK-Platform-Auth.html#property_scope">$scope</a></li>
                                                     <li class=""><a href="classes/RingCentral-SDK-Platform-Auth.html#property_token_type">$token_type</a></li>
+                                                    <li class=""><a href="classes/RingCentral-SDK-Platform-Auth.html#property_clientCredentials">$clientCredentials</a></li>
                                             </ul>
                 </li>
             
@@ -1513,6 +1653,7 @@ Does nothing if an empty array is provided. Use reset() if you with to clear exi
                                             <li class=""><a href="classes/RingCentral-SDK-Platform-Auth.html#method_accessToken">accessToken()</a></li>
                                             <li class=""><a href="classes/RingCentral-SDK-Platform-Auth.html#method_accessTokenValid">accessTokenValid()</a></li>
                                             <li class=""><a href="classes/RingCentral-SDK-Platform-Auth.html#method_data">data()</a></li>
+                                            <li class=""><a href="classes/RingCentral-SDK-Platform-Auth.html#method_isClientCredentials">isClientCredentials()</a></li>
                                             <li class=""><a href="classes/RingCentral-SDK-Platform-Auth.html#method_refreshToken">refreshToken()</a></li>
                                             <li class=""><a href="classes/RingCentral-SDK-Platform-Auth.html#method_refreshTokenValid">refreshTokenValid()</a></li>
                                             <li class=""><a href="classes/RingCentral-SDK-Platform-Auth.html#method_reset">reset()</a></li>

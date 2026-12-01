@@ -780,8 +780,7 @@
     <span>
                                 &nbsp;: bool    </span>
 </dt>
-<dd>This function has mixed purposes. On the face of it, it can used to return a boolean value which represents
-whether or not the platform has been configured with valid authentication tokens.</dd>
+<dd>Checks the access token and attempts to renew it when it has expired.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/RingCentral-SDK-Platform-Platform.html#method_login">login()</a>
@@ -825,7 +824,7 @@ whether or not the platform has been configured with valid authentication tokens
     <span>
                                 &nbsp;: <a href="classes/RingCentral-SDK-Http-ApiResponse.html"><abbr title="\RingCentral\SDK\Http\ApiResponse">ApiResponse</abbr></a>    </span>
 </dt>
-<dd>Attempt to request new access and refresh tokens using the existing refresh token.</dd>
+<dd>Request new tokens using the existing refresh token or the client credentials grant.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/RingCentral-SDK-Platform-Platform.html#method_sendRequest">sendRequest()</a>
@@ -856,6 +855,12 @@ whether or not the platform has been configured with valid authentication tokens
     <a class="" href="classes/RingCentral-SDK-Platform-Platform.html#method_requestToken">requestToken()</a>
     <span>
                                 &nbsp;: <a href="classes/RingCentral-SDK-Http-ApiResponse.html"><abbr title="\RingCentral\SDK\Http\ApiResponse">ApiResponse</abbr></a>    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/RingCentral-SDK-Platform-Platform.html#method_requestClientCredentialsToken">requestClientCredentialsToken()</a>
+    <span>
+                                &nbsp;: mixed    </span>
 </dt>
 
     </dl>
@@ -1554,7 +1559,7 @@ whether or not the platform has been configured with valid authentication tokens
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Platform.php"><a href="files/src-platform-platform.html"><abbr title="src/Platform/Platform.php">Platform.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">176</span>
+    <span class="phpdocumentor-element-found-in__line">172</span>
 
     </aside>
 
@@ -1669,7 +1674,7 @@ $options = [
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Platform.php"><a href="files/src-platform-platform.html"><abbr title="src/Platform/Platform.php">Platform.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">460</span>
+    <span class="phpdocumentor-element-found-in__line">471</span>
 
     </aside>
 
@@ -1767,7 +1772,7 @@ $options = [
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Platform.php"><a href="files/src-platform-platform.html"><abbr title="src/Platform/Platform.php">Platform.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">374</span>
+    <span class="phpdocumentor-element-found-in__line">385</span>
 
     </aside>
 
@@ -1858,7 +1863,7 @@ $options = [
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Platform.php"><a href="files/src-platform-platform.html"><abbr title="src/Platform/Platform.php">Platform.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">328</span>
+    <span class="phpdocumentor-element-found-in__line">323</span>
 
     </aside>
 
@@ -1939,12 +1944,11 @@ Then adds Authorization header and API server to URI</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Platform.php"><a href="files/src-platform-platform.html"><abbr title="src/Platform/Platform.php">Platform.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">153</span>
+    <span class="phpdocumentor-element-found-in__line">149</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">This function has mixed purposes. On the face of it, it can used to return a boolean value which represents
-whether or not the platform has been configured with valid authentication tokens.</p>
+        <p class="phpdocumentor-summary">Checks the access token and attempts to renew it when it has expired.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
@@ -1953,11 +1957,7 @@ whether or not the platform has been configured with valid authentication tokens
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><p>However, it also does much more than that. If the access token is expired BUT the refresh token is valid, then
-this function takes it upon itself to use that refresh token to automatically request brand new tokens, which it
-then sets and uses.</p>
-</section>
-
+    
     
     
 
@@ -1967,7 +1967,7 @@ then sets and uses.</p>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
         <span class="phpdocumentor-signature__response_type">bool</span>
                     &mdash;
-                <section class="phpdocumentor-description"><p>True if the access token is value OR it is able to request new tokens successfully, otherwise false</p>
+                <section class="phpdocumentor-description"><p>True if the access token is valid or can be renewed.</p>
 </section>
 
             </section>
@@ -1987,7 +1987,7 @@ then sets and uses.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Platform.php"><a href="files/src-platform-platform.html"><abbr title="src/Platform/Platform.php">Platform.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">216</span>
+    <span class="phpdocumentor-element-found-in__line">211</span>
 
     </aside>
 
@@ -2000,9 +2000,7 @@ then sets and uses.</p>
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><p>Call login([]) again when a client credentials access token expires.</p>
-</section>
-
+    
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
@@ -2062,7 +2060,7 @@ then sets and uses.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Platform.php"><a href="files/src-platform-platform.html"><abbr title="src/Platform/Platform.php">Platform.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">305</span>
+    <span class="phpdocumentor-element-found-in__line">300</span>
 
     </aside>
 
@@ -2122,7 +2120,7 @@ then sets and uses.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Platform.php"><a href="files/src-platform-platform.html"><abbr title="src/Platform/Platform.php">Platform.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">199</span>
+    <span class="phpdocumentor-element-found-in__line">195</span>
 
     </aside>
 
@@ -2170,7 +2168,7 @@ then sets and uses.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Platform.php"><a href="files/src-platform-platform.html"><abbr title="src/Platform/Platform.php">Platform.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">415</span>
+    <span class="phpdocumentor-element-found-in__line">426</span>
 
     </aside>
 
@@ -2268,7 +2266,7 @@ then sets and uses.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Platform.php"><a href="files/src-platform-platform.html"><abbr title="src/Platform/Platform.php">Platform.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">392</span>
+    <span class="phpdocumentor-element-found-in__line">403</span>
 
     </aside>
 
@@ -2366,7 +2364,7 @@ then sets and uses.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Platform.php"><a href="files/src-platform-platform.html"><abbr title="src/Platform/Platform.php">Platform.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">438</span>
+    <span class="phpdocumentor-element-found-in__line">449</span>
 
     </aside>
 
@@ -2464,11 +2462,11 @@ then sets and uses.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Platform.php"><a href="files/src-platform-platform.html"><abbr title="src/Platform/Platform.php">Platform.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">279</span>
+    <span class="phpdocumentor-element-found-in__line">264</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">Attempt to request new access and refresh tokens using the existing refresh token.</p>
+        <p class="phpdocumentor-summary">Request new tokens using the existing refresh token or the client credentials grant.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
@@ -2525,7 +2523,7 @@ then sets and uses.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Platform.php"><a href="files/src-platform-platform.html"><abbr title="src/Platform/Platform.php">Platform.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">358</span>
+    <span class="phpdocumentor-element-found-in__line">353</span>
 
     </aside>
 
@@ -2603,7 +2601,7 @@ then sets and uses.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Platform.php"><a href="files/src-platform-platform.html"><abbr title="src/Platform/Platform.php">Platform.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">497</span>
+    <span class="phpdocumentor-element-found-in__line">526</span>
 
     </aside>
 
@@ -2641,7 +2639,7 @@ then sets and uses.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Platform.php"><a href="files/src-platform-platform.html"><abbr title="src/Platform/Platform.php">Platform.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">505</span>
+    <span class="phpdocumentor-element-found-in__line">534</span>
 
     </aside>
 
@@ -2679,7 +2677,7 @@ then sets and uses.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Platform.php"><a href="files/src-platform-platform.html"><abbr title="src/Platform/Platform.php">Platform.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">515</span>
+    <span class="phpdocumentor-element-found-in__line">544</span>
 
     </aside>
 
@@ -2735,7 +2733,7 @@ then sets and uses.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Platform.php"><a href="files/src-platform-platform.html"><abbr title="src/Platform/Platform.php">Platform.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">475</span>
+    <span class="phpdocumentor-element-found-in__line">504</span>
 
     </aside>
 
@@ -2797,6 +2795,40 @@ then sets and uses.</p>
         <span class="phpdocumentor-signature__response_type"><a href="classes/RingCentral-SDK-Http-ApiResponse.html"><abbr title="\RingCentral\SDK\Http\ApiResponse">ApiResponse</abbr></a></span>
             </section>
 
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_requestClientCredentialsToken">
+        requestClientCredentialsToken()
+        <a href="classes/RingCentral-SDK-Platform-Platform.html#method_requestClientCredentialsToken" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Platform/Platform.php"><a href="files/src-platform-platform.html"><abbr title="src/Platform/Platform.php">Platform.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">479</span>
+
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">requestClientCredentialsToken</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
 </article>
             </section>
 
@@ -2868,6 +2900,7 @@ then sets and uses.</p>
                                             <li class=""><a href="classes/RingCentral-SDK-Platform-Platform.html#method_authHeader">authHeader()</a></li>
                                             <li class=""><a href="classes/RingCentral-SDK-Platform-Platform.html#method_ensureAuthentication">ensureAuthentication()</a></li>
                                             <li class=""><a href="classes/RingCentral-SDK-Platform-Platform.html#method_requestToken">requestToken()</a></li>
+                                            <li class=""><a href="classes/RingCentral-SDK-Platform-Platform.html#method_requestClientCredentialsToken">requestClientCredentialsToken()</a></li>
                                     </ul>
             </li>
                     </ul>

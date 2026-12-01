@@ -443,7 +443,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\RingCentral\\SDK\\Platform\\Auth\u003A\u003AsetData\u0028\u0029",
             "name": "setData",
-            "summary": "Set\u0020the\u0020auth\u0020data\u0020using\u0020the\u0020provided\u0020data\u0020array.",
+            "summary": "Merge\u0020the\u0020provided\u0020auth\u0020fields.\u0020Use\u0020reset\u0028\u0029\u0020to\u0020clear\u0020existing\u0020data.",
             "url": "classes/RingCentral-SDK-Platform-Auth.html#method_setData"
         },                {
             "fqsen": "\\RingCentral\\SDK\\Platform\\Auth\u003A\u003Areset\u0028\u0029",
@@ -455,6 +455,11 @@ Search.appendIndex(
             "name": "data",
             "summary": "Get\u0020all\u0020auth\u0020data.",
             "url": "classes/RingCentral-SDK-Platform-Auth.html#method_data"
+        },                {
+            "fqsen": "\\RingCentral\\SDK\\Platform\\Auth\u003A\u003AisClientCredentials\u0028\u0029",
+            "name": "isClientCredentials",
+            "summary": "",
+            "url": "classes/RingCentral-SDK-Platform-Auth.html#method_isClientCredentials"
         },                {
             "fqsen": "\\RingCentral\\SDK\\Platform\\Auth\u003A\u003AaccessToken\u0028\u0029",
             "name": "accessToken",
@@ -480,6 +485,16 @@ Search.appendIndex(
             "name": "refreshTokenValid",
             "summary": "Return\u0020whether\u0020or\u0020not\u0020the\u0020refresh\u0020token\u0020is\u0020valid\u0020\u0028i.e.\u0020not\u0020expired\u0029.",
             "url": "classes/RingCentral-SDK-Platform-Auth.html#method_refreshTokenValid"
+        },                {
+            "fqsen": "\\RingCentral\\SDK\\Platform\\Auth\u003A\u003ACLIENT_CREDENTIALS_GRANT",
+            "name": "CLIENT_CREDENTIALS_GRANT",
+            "summary": "",
+            "url": "classes/RingCentral-SDK-Platform-Auth.html#constant_CLIENT_CREDENTIALS_GRANT"
+        },                {
+            "fqsen": "\\RingCentral\\SDK\\Platform\\Auth\u003A\u003A\u0024clientCredentials",
+            "name": "clientCredentials",
+            "summary": "",
+            "url": "classes/RingCentral-SDK-Platform-Auth.html#property_clientCredentials"
         },                {
             "fqsen": "\\RingCentral\\SDK\\Platform\\Auth\u003A\u003A\u0024token_type",
             "name": "token_type",
@@ -548,7 +563,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\RingCentral\\SDK\\Platform\\Platform\u003A\u003AloggedIn\u0028\u0029",
             "name": "loggedIn",
-            "summary": "This\u0020function\u0020has\u0020mixed\u0020purposes.\u0020On\u0020the\u0020face\u0020of\u0020it,\u0020it\u0020can\u0020used\u0020to\u0020return\u0020a\u0020boolean\u0020value\u0020which\u0020represents\nwhether\u0020or\u0020not\u0020the\u0020platform\u0020has\u0020been\u0020configured\u0020with\u0020valid\u0020authentication\u0020tokens.",
+            "summary": "Checks\u0020the\u0020access\u0020token\u0020and\u0020attempts\u0020to\u0020renew\u0020it\u0020when\u0020it\u0020has\u0020expired.",
             "url": "classes/RingCentral-SDK-Platform-Platform.html#method_loggedIn"
         },                {
             "fqsen": "\\RingCentral\\SDK\\Platform\\Platform\u003A\u003AauthUrl\u0028\u0029",
@@ -568,7 +583,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\RingCentral\\SDK\\Platform\\Platform\u003A\u003Arefresh\u0028\u0029",
             "name": "refresh",
-            "summary": "Attempt\u0020to\u0020request\u0020new\u0020access\u0020and\u0020refresh\u0020tokens\u0020using\u0020the\u0020existing\u0020refresh\u0020token.",
+            "summary": "Request\u0020new\u0020tokens\u0020using\u0020the\u0020existing\u0020refresh\u0020token\u0020or\u0020the\u0020client\u0020credentials\u0020grant.",
             "url": "classes/RingCentral-SDK-Platform-Platform.html#method_refresh"
         },                {
             "fqsen": "\\RingCentral\\SDK\\Platform\\Platform\u003A\u003Alogout\u0028\u0029",
@@ -610,6 +625,11 @@ Search.appendIndex(
             "name": "delete",
             "summary": "",
             "url": "classes/RingCentral-SDK-Platform-Platform.html#method_delete"
+        },                {
+            "fqsen": "\\RingCentral\\SDK\\Platform\\Platform\u003A\u003ArequestClientCredentialsToken\u0028\u0029",
+            "name": "requestClientCredentialsToken",
+            "summary": "",
+            "url": "classes/RingCentral-SDK-Platform-Platform.html#method_requestClientCredentialsToken"
         },                {
             "fqsen": "\\RingCentral\\SDK\\Platform\\Platform\u003A\u003ArequestToken\u0028\u0029",
             "name": "requestToken",
@@ -750,6 +770,31 @@ Search.appendIndex(
             "name": "testMalformedClientCredentialsResponsePreservesExistingTokens",
             "summary": "",
             "url": "classes/PlatformTest.html#method_testMalformedClientCredentialsResponsePreservesExistingTokens"
+        },                {
+            "fqsen": "\\PlatformTest\u003A\u003AtestRenewsExpiredClientCredentialsFromSavedAuth\u0028\u0029",
+            "name": "testRenewsExpiredClientCredentialsFromSavedAuth",
+            "summary": "",
+            "url": "classes/PlatformTest.html#method_testRenewsExpiredClientCredentialsFromSavedAuth"
+        },                {
+            "fqsen": "\\PlatformTest\u003A\u003AtestRetriesClientCredentialsRequestAfterUnauthorized\u0028\u0029",
+            "name": "testRetriesClientCredentialsRequestAfterUnauthorized",
+            "summary": "",
+            "url": "classes/PlatformTest.html#method_testRetriesClientCredentialsRequestAfterUnauthorized"
+        },                {
+            "fqsen": "\\PlatformTest\u003A\u003AtestRenewalFailurePreservesGrantForNextRequest\u0028\u0029",
+            "name": "testRenewalFailurePreservesGrantForNextRequest",
+            "summary": "",
+            "url": "classes/PlatformTest.html#method_testRenewalFailurePreservesGrantForNextRequest"
+        },                {
+            "fqsen": "\\PlatformTest\u003A\u003AtestRefreshUsesNewGrantAfterSwitchingLogin\u0028\u0029",
+            "name": "testRefreshUsesNewGrantAfterSwitchingLogin",
+            "summary": "",
+            "url": "classes/PlatformTest.html#method_testRefreshUsesNewGrantAfterSwitchingLogin"
+        },                {
+            "fqsen": "\\PlatformTest\u003A\u003AappTokenResponse\u0028\u0029",
+            "name": "appTokenResponse",
+            "summary": "",
+            "url": "classes/PlatformTest.html#method_appTokenResponse"
         },                {
             "fqsen": "\\PlatformTest\u003A\u003AtestRefreshWithOutdatedToken\u0028\u0029",
             "name": "testRefreshWithOutdatedToken",
