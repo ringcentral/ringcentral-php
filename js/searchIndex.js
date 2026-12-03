@@ -3326,6 +3326,11 @@ Search.appendIndex(
             "summary": "Required\u0020multiplexing\u0020sends\u0020cleartext\u0020requests\u0020with\u0020HTTP\/2\u0020prior\nknowledge,\u0020which\u0020an\u0020HTTP\u0020proxy\u0020hop\u0020silently\u0020downgrades,\u0020so\u0020the\u0020request\nmust\u0020reach\u0020the\u0020origin\u0020directly.\u0020The\u0020check\u0020runs\u0020against\u0020the\u0020final\nmerged\u0020cURL\u0020configuration\u0020because\u0020deprecated\u0020raw\u0020proxy\u0020options\u0020are\napplied\u0020after\u0020Guzzle\u0027s\u0020own\u0020decisions\u0020and\u0020may\u0020add,\u0020replace,\u0020or\u0020disable\nthe\u0020selected\u0020proxy.\u0020Value\u0020types\u0020that\u0020ext\u002Dcurl\u0020would\u0020coerce\u0020are\nrejected\u0020as\u0020ambiguous,\u0020and\u0020only\u0020the\u0020exact\u0020CURLOPT_NOPROXY\u0020wildcard\u0020\u0027\u002A\u0027\ncounts\u0020as\u0020disabling\u0020the\u0020primary\u0020proxy\u0020and\u0020pre\u002Dproxy\u003A\u0020host\u002Dspecific\npatterns\u0020are\u0020conservatively\u0020treated\u0020as\u0020leaving\u0020them\u0020active.",
             "url": "classes/GuzzleHttp-Handler-CurlFactory.html#method_assertRequiredMultiplexRouteDirect"
         },                {
+            "fqsen": "\\GuzzleHttp\\Handler\\CurlFactory\u003A\u003ArefuseExpectReplay\u0028\u0029",
+            "name": "refuseExpectReplay",
+            "summary": "libcurl\u0020replays\u0020a\u0020request\u0020that\u0020draws\u0020a\u0020417\u0020response,\u0020but\u0020resends\u0020an\nExpect\u0020header\u0020from\u0020the\u0020request\u0020unchanged,\u0020so\u0020the\u0020replay\u0020draws\u0020another\n417\u0020until\u0020the\u0020redirect\u0020limit\u0020fails\u0020the\u0020transfer.\u0020Authentication\nchallenges\u0020and\u0020raw\u0020redirects\u0020also\u0020follow,\u0020and\u0020a\u0020raw\u0020CURLOPT_HTTPHEADER\nlist\u0020replaces\u0020the\u0020Expect\u0020header,\u0020so\u0020those\u0020keep\u0020the\u0020replays.",
+            "url": "classes/GuzzleHttp-Handler-CurlFactory.html#method_refuseExpectReplay"
+        },                {
             "fqsen": "\\GuzzleHttp\\Handler\\CurlFactory\u003A\u003AassertRequiredMultiplexAuthSupported\u0028\u0029",
             "name": "assertRequiredMultiplexAuthSupported",
             "summary": "libcurl\u0020forces\u0020NTLM\u002Dauthenticated\u0020transfers\u0020onto\u0020HTTP\/1.1\u003A\u0020when\u0020the\nserver\u0020picks\u0020NTLM\u0020from\u0020the\u0020offered\u0020mask,\u0020the\u0020connection\u0020is\u0020closed\u0020and\nthe\u0020request\u0020is\u0020retried\u0020over\u0020HTTP\/1.1\u0020whatever\u0020HTTP\u0020version\u0020was\u0020asked\nfor,\u0020silently\u0020defeating\u0020the\u0020required\u0020protocol\u0020guarantee\u0020on\u0020both\ncleartext\u0020and\u0020TLS\u0020routes.\u0020The\u0020final\u0020merged\u0020mask\u0020is\u0020checked\u0020so\u0020the\ndeprecated\u0020\u0022auth\u0022\u0020request\u0020option\u0020and\u0020the\u0020raw\u0020CURLOPT_HTTPAUTH\u0020cURL\noption\u0020are\u0020both\u0020covered,\u0020and\u0020any\u0020mask\u0020permitting\u0020NTLM,\u0020such\u0020as\nCURLAUTH_ANY,\u0020is\u0020rejected\u0020because\u0020the\u0020selection\u0020is\u0020server\u002Dcontrolled.",
@@ -3410,6 +3415,11 @@ Search.appendIndex(
             "name": "finish",
             "summary": "Completes\u0020a\u0020cURL\u0020transaction,\u0020either\u0020returning\u0020a\u0020response\u0020promise\u0020or\u0020a\nrejected\u0020promise.",
             "url": "classes/GuzzleHttp-Handler-CurlFactory.html#method_finish"
+        },                {
+            "fqsen": "\\GuzzleHttp\\Handler\\CurlFactory\u003A\u003AisRefusedExpectReplay\u0028\u0029",
+            "name": "isRefusedExpectReplay",
+            "summary": "Whether\u0020the\u0020redirect\u0020limit\u0020stopped\u0020libcurl\u0020replaying\u0020an\u0020Expect\u003A\n100\u002Dcontinue\u0020request\u0020after\u0020a\u0020417\u0020response.",
+            "url": "classes/GuzzleHttp-Handler-CurlFactory.html#method_isRefusedExpectReplay"
         },                {
             "fqsen": "\\GuzzleHttp\\Handler\\CurlFactory\u003A\u003AinvokeStats\u0028\u0029",
             "name": "invokeStats",

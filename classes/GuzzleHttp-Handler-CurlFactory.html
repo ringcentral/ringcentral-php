@@ -1071,6 +1071,14 @@ value order.</dd>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/GuzzleHttp-Handler-CurlFactory.html#method_isRefusedExpectReplay">isRefusedExpectReplay()</a>
+    <span>
+                                &nbsp;: bool    </span>
+</dt>
+<dd>Whether the redirect limit stopped libcurl replaying an Expect:
+100-continue request after a 417 response.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/GuzzleHttp-Handler-CurlFactory.html#method_isSocksProxy">isSocksProxy()</a>
     <span>
                                 &nbsp;: bool    </span>
@@ -1155,6 +1163,17 @@ SOCKS proxy, or null when the request does not require sectioning.</dd>
     <span>
                                 &nbsp;: string    </span>
 </dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/GuzzleHttp-Handler-CurlFactory.html#method_refuseExpectReplay">refuseExpectReplay()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>libcurl replays a request that draws a 417 response, but resends an
+Expect header from the request unchanged, so the replay draws another
+417 until the redirect limit fails the transfer. Authentication
+challenges and raw redirects also follow, and a raw CURLOPT_HTTPHEADER
+list replaces the Expect header, so those keep the replays.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/GuzzleHttp-Handler-CurlFactory.html#method_rejectRequestLevelShareConflict">rejectRequestLevelShareConflict()</a>
@@ -1766,7 +1785,7 @@ handles may still hold</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2709</span>
+    <span class="phpdocumentor-element-found-in__line">2752</span>
 
     </aside>
 
@@ -1860,7 +1879,7 @@ handles may still hold</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1018</span>
+    <span class="phpdocumentor-element-found-in__line">1041</span>
 
     </aside>
 
@@ -1926,7 +1945,7 @@ rejected promise.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">971</span>
+    <span class="phpdocumentor-element-found-in__line">994</span>
 
     </aside>
 
@@ -1973,7 +1992,7 @@ rejected promise.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">959</span>
+    <span class="phpdocumentor-element-found-in__line">982</span>
 
     </aside>
 
@@ -2031,7 +2050,7 @@ rejected promise.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">944</span>
+    <span class="phpdocumentor-element-found-in__line">967</span>
 
     </aside>
 
@@ -2082,7 +2101,7 @@ rejected promise.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1840</span>
+    <span class="phpdocumentor-element-found-in__line">1883</span>
 
     </aside>
 
@@ -2133,7 +2152,7 @@ rejected promise.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2158</span>
+    <span class="phpdocumentor-element-found-in__line">2201</span>
 
     </aside>
 
@@ -2191,7 +2210,7 @@ rejected promise.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">311</span>
+    <span class="phpdocumentor-element-found-in__line">312</span>
 
     </aside>
 
@@ -2242,7 +2261,7 @@ rejected promise.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2264</span>
+    <span class="phpdocumentor-element-found-in__line">2307</span>
 
     </aside>
 
@@ -2293,7 +2312,7 @@ rejected promise.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2208</span>
+    <span class="phpdocumentor-element-found-in__line">2251</span>
 
     </aside>
 
@@ -2344,7 +2363,7 @@ rejected promise.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1801</span>
+    <span class="phpdocumentor-element-found-in__line">1844</span>
 
     </aside>
 
@@ -2418,7 +2437,7 @@ every generated header, the managed values included.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2114</span>
+    <span class="phpdocumentor-element-found-in__line">2157</span>
 
     </aside>
 
@@ -2469,7 +2488,7 @@ every generated header, the managed values included.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1744</span>
+    <span class="phpdocumentor-element-found-in__line">1787</span>
 
     </aside>
 
@@ -2520,7 +2539,7 @@ every generated header, the managed values included.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2454</span>
+    <span class="phpdocumentor-element-found-in__line">2497</span>
 
     </aside>
 
@@ -2571,7 +2590,7 @@ every generated header, the managed values included.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1374</span>
+    <span class="phpdocumentor-element-found-in__line">1417</span>
 
     </aside>
 
@@ -2622,7 +2641,7 @@ every generated header, the managed values included.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1349</span>
+    <span class="phpdocumentor-element-found-in__line">1392</span>
 
     </aside>
 
@@ -2673,7 +2692,7 @@ every generated header, the managed values included.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">480</span>
+    <span class="phpdocumentor-element-found-in__line">503</span>
 
     </aside>
 
@@ -2725,7 +2744,7 @@ CURLAUTH_ANY, is rejected because the selection is server-controlled.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">435</span>
+    <span class="phpdocumentor-element-found-in__line">436</span>
 
     </aside>
 
@@ -2785,7 +2804,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">415</span>
+    <span class="phpdocumentor-element-found-in__line">416</span>
 
     </aside>
 
@@ -2829,7 +2848,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">504</span>
+    <span class="phpdocumentor-element-found-in__line">527</span>
 
     </aside>
 
@@ -2880,7 +2899,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">786</span>
+    <span class="phpdocumentor-element-found-in__line">809</span>
 
     </aside>
 
@@ -2918,7 +2937,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">864</span>
+    <span class="phpdocumentor-element-found-in__line">887</span>
 
     </aside>
 
@@ -2956,7 +2975,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2635</span>
+    <span class="phpdocumentor-element-found-in__line">2678</span>
 
     </aside>
 
@@ -3004,7 +3023,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1101</span>
+    <span class="phpdocumentor-element-found-in__line">1144</span>
 
     </aside>
 
@@ -3059,7 +3078,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2525</span>
+    <span class="phpdocumentor-element-found-in__line">2568</span>
 
     </aside>
 
@@ -3107,7 +3126,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2493</span>
+    <span class="phpdocumentor-element-found-in__line">2536</span>
 
     </aside>
 
@@ -3155,7 +3174,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2082</span>
+    <span class="phpdocumentor-element-found-in__line">2125</span>
 
     </aside>
 
@@ -3203,7 +3222,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1985</span>
+    <span class="phpdocumentor-element-found-in__line">2028</span>
 
     </aside>
 
@@ -3251,7 +3270,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2004</span>
+    <span class="phpdocumentor-element-found-in__line">2047</span>
 
     </aside>
 
@@ -3285,7 +3304,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1082</span>
+    <span class="phpdocumentor-element-found-in__line">1125</span>
 
     </aside>
 
@@ -3347,7 +3366,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1305</span>
+    <span class="phpdocumentor-element-found-in__line">1348</span>
 
     </aside>
 
@@ -3398,7 +3417,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">651</span>
+    <span class="phpdocumentor-element-found-in__line">674</span>
 
     </aside>
 
@@ -3446,7 +3465,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2018</span>
+    <span class="phpdocumentor-element-found-in__line">2061</span>
 
     </aside>
 
@@ -3494,7 +3513,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1432</span>
+    <span class="phpdocumentor-element-found-in__line">1475</span>
 
     </aside>
 
@@ -3542,7 +3561,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">620</span>
+    <span class="phpdocumentor-element-found-in__line">643</span>
 
     </aside>
 
@@ -3597,7 +3616,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1551</span>
+    <span class="phpdocumentor-element-found-in__line">1594</span>
 
     </aside>
 
@@ -3652,7 +3671,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1591</span>
+    <span class="phpdocumentor-element-found-in__line">1634</span>
 
     </aside>
 
@@ -3700,7 +3719,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1736</span>
+    <span class="phpdocumentor-element-found-in__line">1779</span>
 
     </aside>
 
@@ -3748,7 +3767,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1703</span>
+    <span class="phpdocumentor-element-found-in__line">1746</span>
 
     </aside>
 
@@ -3796,7 +3815,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1858</span>
+    <span class="phpdocumentor-element-found-in__line">1901</span>
 
     </aside>
 
@@ -3844,7 +3863,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1717</span>
+    <span class="phpdocumentor-element-found-in__line">1760</span>
 
     </aside>
 
@@ -3892,7 +3911,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">609</span>
+    <span class="phpdocumentor-element-found-in__line">632</span>
 
     </aside>
 
@@ -3940,7 +3959,7 @@ patterns are conservatively treated as leaving them active.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2622</span>
+    <span class="phpdocumentor-element-found-in__line">2665</span>
 
     </aside>
 
@@ -3991,7 +4010,7 @@ value order.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1065</span>
+    <span class="phpdocumentor-element-found-in__line">1108</span>
 
     </aside>
 
@@ -4083,7 +4102,7 @@ value order.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1612</span>
+    <span class="phpdocumentor-element-found-in__line">1655</span>
 
     </aside>
 
@@ -4138,7 +4157,7 @@ value order.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1320</span>
+    <span class="phpdocumentor-element-found-in__line">1363</span>
 
     </aside>
 
@@ -4189,7 +4208,7 @@ value order.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1414</span>
+    <span class="phpdocumentor-element-found-in__line">1457</span>
 
     </aside>
 
@@ -4233,7 +4252,7 @@ value order.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1864</span>
+    <span class="phpdocumentor-element-found-in__line">1907</span>
 
     </aside>
 
@@ -4273,6 +4292,56 @@ value order.</p>
             -private
                                     -static                    "
 >
+    <h4 class="phpdocumentor-element__name" id="method_isRefusedExpectReplay">
+        isRefusedExpectReplay()
+        <a href="classes/GuzzleHttp-Handler-CurlFactory.html#method_isRefusedExpectReplay" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">1100</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Whether the redirect limit stopped libcurl replaying an Expect:
+100-continue request after a 417 response.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">isRefusedExpectReplay</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\GuzzleHttp\Handler\EasyHandle">EasyHandle</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$easy</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$easy</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\GuzzleHttp\Handler\EasyHandle">EasyHandle</abbr></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">bool</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                    -static                    "
+>
     <h4 class="phpdocumentor-element__name" id="method_isSocksProxy">
         isSocksProxy()
         <a href="classes/GuzzleHttp-Handler-CurlFactory.html#method_isSocksProxy" class="headerlink"><i class="fas fa-link"></i></a>
@@ -4281,7 +4350,7 @@ value order.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1632</span>
+    <span class="phpdocumentor-element-found-in__line">1675</span>
 
     </aside>
 
@@ -4336,7 +4405,7 @@ value order.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1679</span>
+    <span class="phpdocumentor-element-found-in__line">1722</span>
 
     </aside>
 
@@ -4384,7 +4453,7 @@ value order.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1823</span>
+    <span class="phpdocumentor-element-found-in__line">1866</span>
 
     </aside>
 
@@ -4432,7 +4501,7 @@ value order.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1458</span>
+    <span class="phpdocumentor-element-found-in__line">1501</span>
 
     </aside>
 
@@ -4476,7 +4545,7 @@ value order.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">395</span>
+    <span class="phpdocumentor-element-found-in__line">396</span>
 
     </aside>
 
@@ -4524,7 +4593,7 @@ value order.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">347</span>
+    <span class="phpdocumentor-element-found-in__line">348</span>
 
     </aside>
 
@@ -4568,7 +4637,7 @@ value order.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2100</span>
+    <span class="phpdocumentor-element-found-in__line">2143</span>
 
     </aside>
 
@@ -4623,7 +4692,7 @@ value order.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1875</span>
+    <span class="phpdocumentor-element-found-in__line">1918</span>
 
     </aside>
 
@@ -4671,7 +4740,7 @@ value order.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1896</span>
+    <span class="phpdocumentor-element-found-in__line">1939</span>
 
     </aside>
 
@@ -4719,7 +4788,7 @@ value order.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1493</span>
+    <span class="phpdocumentor-element-found-in__line">1536</span>
 
     </aside>
 
@@ -4767,7 +4836,7 @@ value order.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1920</span>
+    <span class="phpdocumentor-element-found-in__line">1963</span>
 
     </aside>
 
@@ -4824,7 +4893,7 @@ SOCKS proxy, or null when the request does not require sectioning.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1200</span>
+    <span class="phpdocumentor-element-found-in__line">1243</span>
 
     </aside>
 
@@ -4879,7 +4948,7 @@ SOCKS proxy, or null when the request does not require sectioning.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1286</span>
+    <span class="phpdocumentor-element-found-in__line">1329</span>
 
     </aside>
 
@@ -4934,7 +5003,7 @@ SOCKS proxy, or null when the request does not require sectioning.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1270</span>
+    <span class="phpdocumentor-element-found-in__line">1313</span>
 
     </aside>
 
@@ -4979,6 +5048,69 @@ SOCKS proxy, or null when the request does not require sectioning.</p>
         class="phpdocumentor-element
             -method
             -private
+                                    -static                    "
+>
+    <h4 class="phpdocumentor-element__name" id="method_refuseExpectReplay">
+        refuseExpectReplay()
+        <a href="classes/GuzzleHttp-Handler-CurlFactory.html#method_refuseExpectReplay" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">478</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">libcurl replays a request that draws a 417 response, but resends an
+Expect header from the request unchanged, so the replay draws another
+417 until the redirect limit fails the transfer. Authentication
+challenges and raw redirects also follow, and a raw CURLOPT_HTTPHEADER
+list replaces the Expect header, so those keep the replays.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">refuseExpectReplay</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Psr-Http-Message-RequestInterface.html"><abbr title="\Psr\Http\Message\RequestInterface">RequestInterface</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$request</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;int|string, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__reference-operator">&amp;</span><span class="phpdocumentor-signature__argument__name">$conf</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$rawHttpHeadersReplaceManaged</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$request</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Psr-Http-Message-RequestInterface.html"><abbr title="\Psr\Http\Message\RequestInterface">RequestInterface</abbr></a></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$conf</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;int|string, mixed&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$rawHttpHeadersReplaceManaged</span>
+                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
                                                         "
 >
     <h4 class="phpdocumentor-element__name" id="method_rejectRequestLevelShareConflict">
@@ -4989,7 +5121,7 @@ SOCKS proxy, or null when the request does not require sectioning.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">377</span>
+    <span class="phpdocumentor-element-found-in__line">378</span>
 
     </aside>
 
@@ -5033,7 +5165,7 @@ SOCKS proxy, or null when the request does not require sectioning.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">566</span>
+    <span class="phpdocumentor-element-found-in__line">589</span>
 
     </aside>
 
@@ -5091,7 +5223,7 @@ SOCKS proxy, or null when the request does not require sectioning.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2255</span>
+    <span class="phpdocumentor-element-found-in__line">2298</span>
 
     </aside>
 
@@ -5147,7 +5279,7 @@ SOCKS proxy, or null when the request does not require sectioning.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2546</span>
+    <span class="phpdocumentor-element-found-in__line">2589</span>
 
     </aside>
 
@@ -5195,7 +5327,7 @@ SOCKS proxy, or null when the request does not require sectioning.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1503</span>
+    <span class="phpdocumentor-element-found-in__line">1546</span>
 
     </aside>
 
@@ -5257,7 +5389,7 @@ SOCKS proxy, or null when the request does not require sectioning.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">523</span>
+    <span class="phpdocumentor-element-found-in__line">546</span>
 
     </aside>
 
@@ -5312,7 +5444,7 @@ SOCKS proxy, or null when the request does not require sectioning.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2581</span>
+    <span class="phpdocumentor-element-found-in__line">2624</span>
 
     </aside>
 
@@ -5381,7 +5513,7 @@ without an error status.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1180</span>
+    <span class="phpdocumentor-element-found-in__line">1223</span>
 
     </aside>
 
@@ -5443,7 +5575,7 @@ without an error status.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2109</span>
+    <span class="phpdocumentor-element-found-in__line">2152</span>
 
     </aside>
 
@@ -5491,7 +5623,7 @@ without an error status.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1660</span>
+    <span class="phpdocumentor-element-found-in__line">1703</span>
 
     </aside>
 
@@ -5553,7 +5685,7 @@ unauthenticated request from inheriting an authenticated connection.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">888</span>
+    <span class="phpdocumentor-element-found-in__line">911</span>
 
     </aside>
 
@@ -5591,7 +5723,7 @@ unauthenticated request from inheriting an authenticated connection.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">675</span>
+    <span class="phpdocumentor-element-found-in__line">698</span>
 
     </aside>
 
@@ -5635,7 +5767,7 @@ unauthenticated request from inheriting an authenticated connection.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">717</span>
+    <span class="phpdocumentor-element-found-in__line">740</span>
 
     </aside>
 
@@ -5679,7 +5811,7 @@ unauthenticated request from inheriting an authenticated connection.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">776</span>
+    <span class="phpdocumentor-element-found-in__line">799</span>
 
     </aside>
 
@@ -5723,7 +5855,7 @@ unauthenticated request from inheriting an authenticated connection.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1569</span>
+    <span class="phpdocumentor-element-found-in__line">1612</span>
 
     </aside>
 
@@ -5778,7 +5910,7 @@ unauthenticated request from inheriting an authenticated connection.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlfactory.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlFactory.php">CurlFactory.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2558</span>
+    <span class="phpdocumentor-element-found-in__line">2601</span>
 
     </aside>
 
@@ -5904,6 +6036,7 @@ unauthenticated request from inheriting an authenticated connection.</p>
                                             <li class=""><a href="classes/GuzzleHttp-Handler-CurlFactory.html#method_isolateOpaqueShareAnonymousProxyTunnel">isolateOpaqueShareAnonymousProxyTunnel()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Handler-CurlFactory.html#method_isolatePreProxyOnAffectedCurl">isolatePreProxyOnAffectedCurl()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Handler-CurlFactory.html#method_isProxyAuthorizationHeaderLine">isProxyAuthorizationHeaderLine()</a></li>
+                                            <li class=""><a href="classes/GuzzleHttp-Handler-CurlFactory.html#method_isRefusedExpectReplay">isRefusedExpectReplay()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Handler-CurlFactory.html#method_isSocksProxy">isSocksProxy()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Handler-CurlFactory.html#method_isSocksProxyType">isSocksProxyType()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Handler-CurlFactory.html#method_managedProxyAuthorizationHeaderLines">managedProxyAuthorizationHeaderLines()</a></li>
@@ -5918,6 +6051,7 @@ unauthenticated request from inheriting an authenticated connection.</p>
                                             <li class=""><a href="classes/GuzzleHttp-Handler-CurlFactory.html#method_redactProxyUserInfo">redactProxyUserInfo()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Handler-CurlFactory.html#method_redactProxyUserInfoNamedAsHost">redactProxyUserInfoNamedAsHost()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Handler-CurlFactory.html#method_redactTruncatedProxyUserInfo">redactTruncatedProxyUserInfo()</a></li>
+                                            <li class=""><a href="classes/GuzzleHttp-Handler-CurlFactory.html#method_refuseExpectReplay">refuseExpectReplay()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Handler-CurlFactory.html#method_rejectRequestLevelShareConflict">rejectRequestLevelShareConflict()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Handler-CurlFactory.html#method_rejectRequestLevelShareWithProxyAuth">rejectRequestLevelShareWithProxyAuth()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Handler-CurlFactory.html#method_removeHeader">removeHeader()</a></li>
