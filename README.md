@@ -106,29 +106,10 @@ $rcsdk->platform()->login([
 ]);
 ```
 
-### Client credentials
-
-For an app configured for the OAuth client credentials grant, initialize the SDK
-with its client ID and secret, then call `login([])`.
-
-```php
-$platform = $rcsdk->platform();
-$platform->login([]);
-$account = $platform->get('/restapi/v2/accounts/~')->jsonArray();
-```
-
-When the access token expires, the SDK automatically repeats the client
-credentials exchange on the next authenticated request. Call `refresh()` to
-request a new token immediately. This grant does not issue a refresh token.
-If a request gets HTTP 401, the SDK renews the token and retries once when the
-request body can be rewound.
-If you restore client credentials auth data saved by an earlier SDK version,
-call `login([])` once to enable automatic renewal.
-
 ### Authentication lifecycle
 
-The Platform class renews an expired access token using a valid refresh token
-or the client credentials grant. You can save authentication between requests in CGI mode:
+The Platform class renews an expired access token using a valid refresh token.
+You can save authentication between requests in CGI mode:
 
 ```php
 // when application is going to be stopped

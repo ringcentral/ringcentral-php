@@ -30,20 +30,10 @@ requests an access token and checks that `GET /restapi/v2/accounts/~` returns an
 account ID, then prints the account response as JSON. A failed check exits with
 status 1.
 
-Add `--test-renewal` to any smoke test command to simulate expiry. The test
-verifies that exactly one token exchange uses the expected grant and the next
-lookup returns the same account ID. JWT and authorization code require a valid
-refresh token from the initial login.
-
-### Client credentials
-
-```sh
-php api-test/client-credentials-smoke.php
-```
-
-```sh
-php api-test/client-credentials-smoke.php --test-renewal
-```
+Add `--test-renewal` to either smoke test command to simulate expiry. The test
+requires a valid refresh token from the initial login and verifies that the SDK
+makes exactly one refresh-token exchange and that the next lookup returns the
+same account ID.
 
 ### JWT
 
