@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        php-version: [8.1, 8.0, 7.4]
+        php-version: ['8.6', '8.5', '8.4', '8.3', '8.2', '8.1', '8.0', '7.4']
     permissions:
       contents: write
     steps:
@@ -33,3 +33,20 @@ jobs:
         run: |
           composer global require php-coveralls/php-coveralls
           php-coveralls --coverage_clover=dist/coverage/clover.xml -v
+  legacy-lint:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # Composer blocks PubNub 4.7.0 for a security advisory. Allowed 6.x versions require PHP 7.4+.
+        php-version: ['7.3', '7.2']
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+      - name: Use PHP ${{ matrix.php-version }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          coverage: none
+          tools: none
+      - name: Lint SDK PHP files
+        run: find src -type f -name '*.php' -print0 | xargs -0 -n 1 php -l
