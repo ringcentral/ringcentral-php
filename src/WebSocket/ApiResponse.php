@@ -19,7 +19,7 @@ class ApiResponse
     /** @var WebSocket */
     protected $_wsc;
 
-    public function __construct(array $response, array $body = null)
+    public function __construct(array $response, ?array $body = null)
     {
         $this->_requestId = $response['messageId'];
         $this->_status = $response['status'];
