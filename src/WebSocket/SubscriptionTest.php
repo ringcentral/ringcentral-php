@@ -97,7 +97,7 @@ class WebSocketSubscriptionTest extends TestCase
         ';
         $mockConnection->emit('message', [$connectionDetailMessage]);
         $this->assertTrue($websocket->ready());
-        // overide uniqid
+        // override uniqid
 
         $subscription = $sdk->createSubscription();
         $subscription->addEvents(array(

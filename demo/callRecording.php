@@ -79,7 +79,7 @@ foreach ($callLogRecords as $i => $callLogRecord) {
 
   $end = microtime(true);
 
-  // Check if the recording completed wihtin 6 seconds.
+  // Check if the recording completed within 6 seconds.
   $time = ($end * 1000 - $start * 1000);
   if ($time < $timePerRecording) {
     sleep($timePerRecording - $time);

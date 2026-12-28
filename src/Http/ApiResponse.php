@@ -33,8 +33,8 @@ class ApiResponse
     protected $_request;
 
     /**
-     * TODO Support strams
-     * @param RequestInterface  $request  Reqeuest used to get the response
+     * TODO Support streams
+     * @param RequestInterface  $request  Request used to get the response
      * @param ResponseInterface $response Response
      */
     public function __construct(?RequestInterface $request = null, ?ResponseInterface $response = null)
