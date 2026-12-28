@@ -40,7 +40,7 @@ class MultipartBuilder
     }
 
     /**
-     * Function always use provided $filename. In cases when it's empty, for string content or when name cannot be
+     * Function always uses provided $filename. In cases when it's empty, for string content or when name cannot be
      * automatically discovered the $filename will be set to attachment name.
      * If attachment name is not provided, it will be randomly generated.
      * @param resource|string|StreamInterface $content  StreamInterface/resource/string to send

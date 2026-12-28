@@ -205,7 +205,7 @@ class Platform
      * Pass an empty options array to authenticate using the SDK's client ID and secret.
      * @param array|string $options Login options or the username for legacy password login.
      * @return ApiResponse
-     * @throws Exception    If it fails to retrieve/parse JSON data from he response.
+     * @throws Exception    If it fails to retrieve/parse JSON data from the response.
      * @throws ApiException If there is an issue with the token request.
      */
     public function login($options)
@@ -258,7 +258,7 @@ class Platform
     /**
      * Request new tokens using the existing refresh token or the client credentials grant.
      * @return ApiResponse
-     * @throws Exception    If it fails to retrieve/parse JSON data from he response.
+     * @throws Exception    If it fails to retrieve/parse JSON data from the response.
      * @throws ApiException If the existing refresh token is invalid or there is an issue with the request.
      */
     public function refresh()

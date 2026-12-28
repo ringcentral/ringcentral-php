@@ -257,7 +257,7 @@ $subscription->addListener(Subscription::EVENT_NOTIFICATION, function (Notificat
 $subscription->register();
 ```
 
-We need to create websocket connection before creating subscription. When websocket connection get error, need to re-created websocket and subscription manually.
+We need to create websocket connection before creating subscription. When the websocket connection gets an error, you need to re-create the websocket and the subscription manually.
 
 ## PubNub Subscriptions
 
@@ -267,8 +267,8 @@ This is **deprecated**, please use WebSocket Subscription.
 use RingCentral\SDK\Subscription\Events\NotificationEvent;
 use RingCentral\SDK\Subscription\PubnubSubscription;
 
-$subscription = $rcsdk->createSubscription('Pubnub);
-$subscription->addEvents(array('/restapi/v1.0/account/~/extension/~/presence'))
+$subscription = $rcsdk->createSubscription('Pubnub');
+$subscription->addEvents(array('/restapi/v1.0/account/~/extension/~/presence'));
 $subscription->addListener(PubnubSubscription::EVENT_NOTIFICATION, function (NotificationEvent $e) {
     print_r($e->payload());
 });
