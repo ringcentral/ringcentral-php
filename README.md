@@ -20,6 +20,13 @@ __[Voice](https://developer.ringcentral.com/api-products/voice), [SMS/MMS](https
 - CURL extension
 - MCrypt extension
 
+> **PHP security update**
+>
+> [CVE-2026-126714](https://github.com/php/php-src/security/advisories/GHSA-fm2m-fjf5-v3cp) affects PHP's default file-based session handler.
+> Upgrade your application's PHP runtime to the latest patch release of a supported branch.
+> The SDK test suite passed on PHP 8.2.36, 8.3.37, 8.4.28, 8.5.13, and 8.6.0, which include the fix.
+> No SDK upgrade is required for this issue.
+
 # Installation
 
 Please choose one of the following installation options:
