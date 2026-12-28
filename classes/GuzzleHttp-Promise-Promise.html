@@ -641,6 +641,19 @@
 
 
 
+<h4 id="toc-constants">
+    Constants
+    <a href="classes/GuzzleHttp-Promise-Promise.html#toc-constants" class="headerlink"><i class="fas fa-link"></i></a>
+
+</h4>
+<dl class="phpdocumentor-table-of-contents">
+            <dt class="phpdocumentor-table-of-contents__entry -constant -private">
+    <a class="" href="classes/GuzzleHttp-Promise-Promise.html#constant_WAIT_LIST_LIMIT">WAIT_LIST_LIMIT</a>
+    <span>
+        &nbsp;: mixed&nbsp;= 32                            </span>
+</dt>
+
+    </dl>
 
 
 <h4 id="toc-properties">
@@ -766,6 +779,12 @@ a new promise resolving to the return value of the called handler.</dd>
 <dd>Call a stack of handlers using a specific callback index and value.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/GuzzleHttp-Promise-Promise.html#method_flattenWaitList">flattenWaitList()</a>
+    <span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/GuzzleHttp-Promise-Promise.html#method_invokeWaitFn">invokeWaitFn()</a>
     <span>
                                 &nbsp;: void    </span>
@@ -775,6 +794,12 @@ a new promise resolving to the return value of the called handler.</dd>
     <a class="" href="classes/GuzzleHttp-Promise-Promise.html#method_invokeWaitList">invokeWaitList()</a>
     <span>
                                 &nbsp;: void    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/GuzzleHttp-Promise-Promise.html#method_nestWaitList">nestWaitList()</a>
+    <span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
@@ -794,6 +819,43 @@ a new promise resolving to the return value of the called handler.</dd>
 
 
         
+    <section class="phpdocumentor-constants">
+        <h3 class="phpdocumentor-elements__header" id="constants">
+            Constants
+            <a href="classes/GuzzleHttp-Promise-Promise.html#constants" class="headerlink"><i class="fas fa-link"></i></a>
+
+        </h3>
+                    <article class="phpdocumentor-element -constant -private ">
+    <h4 class="phpdocumentor-element__name" id="constant_WAIT_LIST_LIMIT">
+        WAIT_LIST_LIMIT
+        <a href="classes/GuzzleHttp-Promise-Promise.html#constant_WAIT_LIST_LIMIT" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Promise.php"><a href="files/vendor-guzzlehttp-promises-src-promise.html"><abbr title="vendor/guzzlehttp/promises/src/Promise.php">Promise.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">16</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">WAIT_LIST_LIMIT</span>
+    = <span class="phpdocumentor-signature__default-value">32</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+            </section>
 
         
     <section class="phpdocumentor-properties">
@@ -819,7 +881,7 @@ a new promise resolving to the return value of the called handler.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Promise.php"><a href="files/vendor-guzzlehttp-promises-src-promise.html"><abbr title="vendor/guzzlehttp/promises/src/Promise.php">Promise.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">18</span>
+    <span class="phpdocumentor-element-found-in__line">20</span>
 
     </aside>
 
@@ -856,7 +918,7 @@ a new promise resolving to the return value of the called handler.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Promise.php"><a href="files/vendor-guzzlehttp-promises-src-promise.html"><abbr title="vendor/guzzlehttp/promises/src/Promise.php">Promise.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">22</span>
+    <span class="phpdocumentor-element-found-in__line">24</span>
 
     </aside>
 
@@ -893,7 +955,7 @@ a new promise resolving to the return value of the called handler.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Promise.php"><a href="files/vendor-guzzlehttp-promises-src-promise.html"><abbr title="vendor/guzzlehttp/promises/src/Promise.php">Promise.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">21</span>
+    <span class="phpdocumentor-element-found-in__line">23</span>
 
     </aside>
 
@@ -930,7 +992,7 @@ a new promise resolving to the return value of the called handler.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Promise.php"><a href="files/vendor-guzzlehttp-promises-src-promise.html"><abbr title="vendor/guzzlehttp/promises/src/Promise.php">Promise.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">17</span>
+    <span class="phpdocumentor-element-found-in__line">19</span>
 
     </aside>
 
@@ -967,7 +1029,7 @@ a new promise resolving to the return value of the called handler.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Promise.php"><a href="files/vendor-guzzlehttp-promises-src-promise.html"><abbr title="vendor/guzzlehttp/promises/src/Promise.php">Promise.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">16</span>
+    <span class="phpdocumentor-element-found-in__line">18</span>
 
     </aside>
 
@@ -1004,7 +1066,7 @@ a new promise resolving to the return value of the called handler.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Promise.php"><a href="files/vendor-guzzlehttp-promises-src-promise.html"><abbr title="vendor/guzzlehttp/promises/src/Promise.php">Promise.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">19</span>
+    <span class="phpdocumentor-element-found-in__line">21</span>
 
     </aside>
 
@@ -1041,7 +1103,7 @@ a new promise resolving to the return value of the called handler.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Promise.php"><a href="files/vendor-guzzlehttp-promises-src-promise.html"><abbr title="vendor/guzzlehttp/promises/src/Promise.php">Promise.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">20</span>
+    <span class="phpdocumentor-element-found-in__line">22</span>
 
     </aside>
 
@@ -1083,7 +1145,7 @@ a new promise resolving to the return value of the called handler.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Promise.php"><a href="files/vendor-guzzlehttp-promises-src-promise.html"><abbr title="vendor/guzzlehttp/promises/src/Promise.php">Promise.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">28</span>
+    <span class="phpdocumentor-element-found-in__line">30</span>
 
     </aside>
 
@@ -1269,7 +1331,7 @@ fulfilled.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Promise.php"><a href="files/vendor-guzzlehttp-promises-src-promise.html"><abbr title="vendor/guzzlehttp/promises/src/Promise.php">Promise.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">119</span>
+    <span class="phpdocumentor-element-found-in__line">142</span>
 
     </aside>
 
@@ -1314,7 +1376,7 @@ fulfilled.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Promise.php"><a href="files/vendor-guzzlehttp-promises-src-promise.html"><abbr title="vendor/guzzlehttp/promises/src/Promise.php">Promise.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">114</span>
+    <span class="phpdocumentor-element-found-in__line">137</span>
 
     </aside>
 
@@ -1359,7 +1421,7 @@ fulfilled.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Promise.php"><a href="files/vendor-guzzlehttp-promises-src-promise.html"><abbr title="vendor/guzzlehttp/promises/src/Promise.php">Promise.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">36</span>
+    <span class="phpdocumentor-element-found-in__line">38</span>
 
     </aside>
 
@@ -1469,7 +1531,7 @@ returning the resolved value or throwing the rejected exception.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Promise.php"><a href="files/vendor-guzzlehttp-promises-src-promise.html"><abbr title="vendor/guzzlehttp/promises/src/Promise.php">Promise.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">218</span>
+    <span class="phpdocumentor-element-found-in__line">241</span>
 
     </aside>
 
@@ -1526,6 +1588,44 @@ returning the resolved value or throwing the rejected exception.</p>
             -private
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_flattenWaitList">
+        flattenWaitList()
+        <a href="classes/GuzzleHttp-Promise-Promise.html#method_flattenWaitList" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Promise.php"><a href="files/vendor-guzzlehttp-promises-src-promise.html"><abbr title="vendor/guzzlehttp/promises/src/Promise.php">Promise.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">296</span>
+
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">flattenWaitList</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_invokeWaitFn">
         invokeWaitFn()
         <a href="classes/GuzzleHttp-Promise-Promise.html#method_invokeWaitFn" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1534,7 +1634,7 @@ returning the resolved value or throwing the rejected exception.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Promise.php"><a href="files/vendor-guzzlehttp-promises-src-promise.html"><abbr title="vendor/guzzlehttp/promises/src/Promise.php">Promise.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">279</span>
+    <span class="phpdocumentor-element-found-in__line">331</span>
 
     </aside>
 
@@ -1568,7 +1668,7 @@ returning the resolved value or throwing the rejected exception.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Promise.php"><a href="files/vendor-guzzlehttp-promises-src-promise.html"><abbr title="vendor/guzzlehttp/promises/src/Promise.php">Promise.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">298</span>
+    <span class="phpdocumentor-element-found-in__line">350</span>
 
     </aside>
 
@@ -1594,6 +1694,44 @@ returning the resolved value or throwing the rejected exception.</p>
             -private
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_nestWaitList">
+        nestWaitList()
+        <a href="classes/GuzzleHttp-Promise-Promise.html#method_nestWaitList" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Promise.php"><a href="files/vendor-guzzlehttp-promises-src-promise.html"><abbr title="vendor/guzzlehttp/promises/src/Promise.php">Promise.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">278</span>
+
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">nestWaitList</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_settle">
         settle()
         <a href="classes/GuzzleHttp-Promise-Promise.html#method_settle" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1602,7 +1740,7 @@ returning the resolved value or throwing the rejected exception.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Promise.php"><a href="files/vendor-guzzlehttp-promises-src-promise.html"><abbr title="vendor/guzzlehttp/promises/src/Promise.php">Promise.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">124</span>
+    <span class="phpdocumentor-element-found-in__line">147</span>
 
     </aside>
 
@@ -1653,7 +1791,7 @@ returning the resolved value or throwing the rejected exception.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Promise.php"><a href="files/vendor-guzzlehttp-promises-src-promise.html"><abbr title="vendor/guzzlehttp/promises/src/Promise.php">Promise.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">255</span>
+    <span class="phpdocumentor-element-found-in__line">307</span>
 
     </aside>
 
@@ -1687,10 +1825,17 @@ returning the resolved value or throwing the rejected exception.</p>
             <li class="phpdocumentor-on-this-page-section__title">Table Of Contents</li>
             <li>
                 <ul class="phpdocumentor-list -clean">
+                                        <li><a href="classes/GuzzleHttp-Promise-Promise.html#toc-constants">Constants</a></li>
                                                             <li><a href="classes/GuzzleHttp-Promise-Promise.html#toc-properties">Properties</a></li>
                                                             <li><a href="classes/GuzzleHttp-Promise-Promise.html#toc-methods">Methods</a></li>
                                     </ul>
             </li>
+                            <li class="phpdocumentor-on-this-page-section__title">Constants</li>
+                <li>
+                    <ul class="phpdocumentor-list -clean">
+                                                    <li class=""><a href="classes/GuzzleHttp-Promise-Promise.html#constant_WAIT_LIST_LIMIT">WAIT_LIST_LIMIT</a></li>
+                                            </ul>
+                </li>
             
                             <li class="phpdocumentor-on-this-page-section__title">Properties</li>
                 <li>
@@ -1717,8 +1862,10 @@ returning the resolved value or throwing the rejected exception.</p>
                                             <li class=""><a href="classes/GuzzleHttp-Promise-Promise.html#method_then">then()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Promise-Promise.html#method_wait">wait()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Promise-Promise.html#method_callHandler">callHandler()</a></li>
+                                            <li class=""><a href="classes/GuzzleHttp-Promise-Promise.html#method_flattenWaitList">flattenWaitList()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Promise-Promise.html#method_invokeWaitFn">invokeWaitFn()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Promise-Promise.html#method_invokeWaitList">invokeWaitList()</a></li>
+                                            <li class=""><a href="classes/GuzzleHttp-Promise-Promise.html#method_nestWaitList">nestWaitList()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Promise-Promise.html#method_settle">settle()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Promise-Promise.html#method_waitIfPending">waitIfPending()</a></li>
                                     </ul>

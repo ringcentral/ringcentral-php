@@ -692,6 +692,12 @@ returns a promise that is fulfilled or rejected with the result.</dd>
 <dd>Waits on all of the provided promises and returns the fulfilled values.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/GuzzleHttp-Promise-Utils.html#method_keyByPosition">keyByPosition()</a>
+    <span>
+                                &nbsp;: <abbr title="\Iterator">Iterator</abbr>    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/GuzzleHttp-Promise-Utils.html#method_prepareIterable">prepareIterable()</a>
     <span>
                                 &nbsp;: iterable&lt;string|int, mixed&gt;    </span>
@@ -796,7 +802,7 @@ rejects, the returned promise is rejected with the rejection reason.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Utils.php"><a href="files/vendor-guzzlehttp-promises-src-utils.html"><abbr title="vendor/guzzlehttp/promises/src/Utils.php">Utils.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">248</span>
+    <span class="phpdocumentor-element-found-in__line">252</span>
 
     </aside>
 
@@ -1036,7 +1042,7 @@ while ($eventLoop->isRunning()) {
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Utils.php"><a href="files/vendor-guzzlehttp-promises-src-utils.html"><abbr title="vendor/guzzlehttp/promises/src/Utils.php">Utils.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">267</span>
+    <span class="phpdocumentor-element-found-in__line">271</span>
 
     </aside>
 
@@ -1122,7 +1128,7 @@ will become immediately fulfilled promises).</p>
     
         <section class="phpdocumentor-description"><p>When count amount of promises have been fulfilled, the returned promise
 is fulfilled with an array that contains the fulfillment values of the
-winners in order of resolution.</p>
+winners, in the order they appear in the input.</p>
 <p>This promise is rejected with a <a href="classes/GuzzleHttp-Promise-AggregateException.html"><abbr title="\GuzzleHttp\Promise\AggregateException">AggregateException</abbr></a> if the number
 of fulfilled promises is less than the desired $count.</p>
 </section>
@@ -1288,6 +1294,54 @@ promises are rejected.</p>
             -private
                                     -static                    "
 >
+    <h4 class="phpdocumentor-element__name" id="method_keyByPosition">
+        keyByPosition()
+        <a href="classes/GuzzleHttp-Promise-Utils.html#method_keyByPosition" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Utils.php"><a href="files/vendor-guzzlehttp-promises-src-utils.html"><abbr title="vendor/guzzlehttp/promises/src/Utils.php">Utils.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">318</span>
+
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">keyByPosition</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">iterable&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$promises</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\Iterator">Iterator</abbr></span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$promises</span>
+                : <span class="phpdocumentor-argument-list__argument__type">iterable&lt;string|int, mixed&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\Iterator">Iterator</abbr></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                    -static                    "
+>
     <h4 class="phpdocumentor-element__name" id="method_prepareIterable">
         prepareIterable()
         <a href="classes/GuzzleHttp-Promise-Utils.html#method_prepareIterable" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1296,7 +1350,7 @@ promises are rejected.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Utils.php"><a href="files/vendor-guzzlehttp-promises-src-utils.html"><abbr title="vendor/guzzlehttp/promises/src/Utils.php">Utils.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">288</span>
+    <span class="phpdocumentor-element-found-in__line">292</span>
 
     </aside>
 
@@ -1351,7 +1405,7 @@ promises are rejected.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/promises/src/Utils.php"><a href="files/vendor-guzzlehttp-promises-src-utils.html"><abbr title="vendor/guzzlehttp/promises/src/Utils.php">Utils.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">299</span>
+    <span class="phpdocumentor-element-found-in__line">303</span>
 
     </aside>
 
@@ -1419,6 +1473,7 @@ promises are rejected.</p>
                                             <li class=""><a href="classes/GuzzleHttp-Promise-Utils.html#method_some">some()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Promise-Utils.html#method_task">task()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Promise-Utils.html#method_unwrap">unwrap()</a></li>
+                                            <li class=""><a href="classes/GuzzleHttp-Promise-Utils.html#method_keyByPosition">keyByPosition()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Promise-Utils.html#method_prepareIterable">prepareIterable()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Promise-Utils.html#method_triggerNonIterableDeprecation">triggerNonIterableDeprecation()</a></li>
                                     </ul>

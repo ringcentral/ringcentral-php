@@ -3421,6 +3421,16 @@ Search.appendIndex(
             "summary": "Whether\u0020the\u0020redirect\u0020limit\u0020stopped\u0020libcurl\u0020replaying\u0020an\u0020Expect\u003A\n100\u002Dcontinue\u0020request\u0020after\u0020a\u0020417\u0020response.",
             "url": "classes/GuzzleHttp-Handler-CurlFactory.html#method_isRefusedExpectReplay"
         },                {
+            "fqsen": "\\GuzzleHttp\\Handler\\CurlFactory\u003A\u003AleavesRequestBodyUnsent\u0028\u0029",
+            "name": "leavesRequestBodyUnsent",
+            "summary": "Whether\u0020the\u0020response\u0020can\u0020leave\u0020the\u0020request\u0020body\u0020announced\u0020with\u0020Expect\u003A\n100\u002Dcontinue\u0020unsent\u0020on\u0020a\u0020connection\u0020that\u0020libcurl\u0020keeps\u003A\u0020a\u0020417,\u0020or,\u0020on\nlibcurl\u0020that\u0020ends\u0020the\u0020transfer\u0020there,\u0020a\u00202xx\u0020that\u0020arrives\u0020while\u0020libcurl\nwaits\u0020for\u0020the\u0020100\u0020response.",
+            "url": "classes/GuzzleHttp-Handler-CurlFactory.html#method_leavesRequestBodyUnsent"
+        },                {
+            "fqsen": "\\GuzzleHttp\\Handler\\CurlFactory\u003A\u003AhasFinalResponse\u0028\u0029",
+            "name": "hasFinalResponse",
+            "summary": "Whether\u0020the\u0020handle\u0020holds\u0020the\u0020server\u0027s\u0020final\u0020response,\u0020rather\u0020than\u0020an\ninterim\u0020response\u0020or\u0020a\u0020proxy\u0027s\u0020reply\u0020to\u0020CONNECT.",
+            "url": "classes/GuzzleHttp-Handler-CurlFactory.html#method_hasFinalResponse"
+        },                {
             "fqsen": "\\GuzzleHttp\\Handler\\CurlFactory\u003A\u003AinvokeStats\u0028\u0029",
             "name": "invokeStats",
             "summary": "",
@@ -3455,6 +3465,16 @@ Search.appendIndex(
             "name": "redactProxyUserInfoNamedAsHost",
             "summary": "",
             "url": "classes/GuzzleHttp-Handler-CurlFactory.html#method_redactProxyUserInfoNamedAsHost"
+        },                {
+            "fqsen": "\\GuzzleHttp\\Handler\\CurlFactory\u003A\u003AredactUrlPasswords\u0028\u0029",
+            "name": "redactUrlPasswords",
+            "summary": "",
+            "url": "classes/GuzzleHttp-Handler-CurlFactory.html#method_redactUrlPasswords"
+        },                {
+            "fqsen": "\\GuzzleHttp\\Handler\\CurlFactory\u003A\u003AredactUrlPassword\u0028\u0029",
+            "name": "redactUrlPassword",
+            "summary": "",
+            "url": "classes/GuzzleHttp-Handler-CurlFactory.html#method_redactUrlPassword"
         },                {
             "fqsen": "\\GuzzleHttp\\Handler\\CurlFactory\u003A\u003AforceFreshConnectionForAuthenticatedProxy\u0028\u0029",
             "name": "forceFreshConnectionForAuthenticatedProxy",
@@ -3700,6 +3720,11 @@ Search.appendIndex(
             "name": "CURL_VERSION_STR",
             "summary": "",
             "url": "classes/GuzzleHttp-Handler-CurlFactory.html#constant_CURL_VERSION_STR"
+        },                {
+            "fqsen": "\\GuzzleHttp\\Handler\\CurlFactory\u003A\u003ACURL_READFUNC_ABORT",
+            "name": "CURL_READFUNC_ABORT",
+            "summary": "libcurl\u0027s\u0020CURL_READFUNC_ABORT\u0020value.",
+            "url": "classes/GuzzleHttp-Handler-CurlFactory.html#constant_CURL_READFUNC_ABORT"
         },                {
             "fqsen": "\\GuzzleHttp\\Handler\\CurlFactory\u003A\u003ADELEGATED_PROXY_TUNNEL_OWNER",
             "name": "DELEGATED_PROXY_TUNNEL_OWNER",
@@ -4005,6 +4030,11 @@ Search.appendIndex(
             "name": "processMessages",
             "summary": "",
             "url": "classes/GuzzleHttp-Handler-CurlMultiHandler.html#method_processMessages"
+        },                {
+            "fqsen": "\\GuzzleHttp\\Handler\\CurlMultiHandler\u003A\u003AhasOnlyDelayedTransfers\u0028\u0029",
+            "name": "hasOnlyDelayedTransfers",
+            "summary": "The\u0020last\u0020cURL\u0020count\u0020can\u0020include\u0020pushes\u0020and\u0020miss\u0020newly\u0020attached\u0020transfers.",
+            "url": "classes/GuzzleHttp-Handler-CurlMultiHandler.html#method_hasOnlyDelayedTransfers"
         },                {
             "fqsen": "\\GuzzleHttp\\Handler\\CurlMultiHandler\u003A\u003AeffectiveSelectTimeout\u0028\u0029",
             "name": "effectiveSelectTimeout",
@@ -4948,7 +4978,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\GuzzleHttp\\RequestOptions\u003A\u003AON_TRAILERS",
             "name": "ON_TRAILERS",
-            "summary": "on_trailers\u003A\u0020\u0028callable\u0029\u0020A\u0020callable\u0020that\u0020is\u0020invoked\u0020by\u0020the\u0020built\u002Din\u0020cURL\nhandlers\u0020once\u0020per\u0020successful\u0020transfer,\u0020after\u0020the\u0020response\u0020body\u0020has\u0020been\nreceived,\u0020with\u0020an\u0020associative\u0020array\u0020of\u0020the\u0020parsed\u0020HTTP\u0020trailers\u0020followed\nby\u0020the\u0020response.\u0020Trailer\u0020field\u0020names\u0020are\u0020lowercased\u0020and\u0020grouped\ncase\u002Dinsensitively\u003B\u0020values\u0020keep\u0020their\u0020wire\u0020order.\u0020Malformed\u0020trailer\nfield\u0020lines\u0020are\u0020discarded\u0020before\u0020parsing.\u0020Trailer\u0020fields\u0020are\u0020reported\nseparately\u0020from\u0020response\u0020headers\u0020and\u0020are\u0020never\u0020merged\u0020into\u0020the\u0020response.",
+            "summary": "on_trailers\u003A\u0020\u0028callable\u0029\u0020A\u0020callable\u0020that\u0020is\u0020invoked\u0020by\u0020the\u0020built\u002Din\u0020cURL\nhandlers\u0020once\u0020per\u0020successful\u0020transfer,\u0020after\u0020the\u0020response\u0020body\u0020has\u0020been\nreceived,\u0020with\u0020an\u0020associative\u0020array\u0020of\u0020the\u0020parsed\u0020HTTP\u0020trailers\u0020followed\nby\u0020the\u0020response.\u0020Trailer\u0020field\u0020names\u0020are\u0020lowercased\u0020and\u0020grouped\ncase\u002Dinsensitively\u003B\u0020values\u0020keep\u0020their\u0020wire\u0020order.\u0020Malformed\u0020trailer\nfield\u0020lines\u0020are\u0020discarded\u0020before\u0020parsing,\u0020except\u0020that\u0020a\u0020line\u0020beginning\nwith\u0020\u0022HTTP\/\u0022\u0020in\u0020any\u0020letter\u0020case\u0020fails\u0020the\u0020transfer.\u0020Trailer\u0020fields\u0020are\nreported\u0020separately\u0020from\u0020response\u0020headers\u0020and\u0020are\u0020never\u0020merged\u0020into\u0020the\nresponse.",
             "url": "classes/GuzzleHttp-RequestOptions.html#constant_ON_TRAILERS"
         },                {
             "fqsen": "\\GuzzleHttp\\RequestOptions\u003A\u003APROGRESS",
@@ -5566,6 +5596,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/GuzzleHttp-Promise-EachPromise.html#property_stepWhileLocked"
         },                {
+            "fqsen": "\\GuzzleHttp\\Promise\\EachPromise\u003A\u003A\u0024currentDeferred",
+            "name": "currentDeferred",
+            "summary": "",
+            "url": "classes/GuzzleHttp-Promise-EachPromise.html#property_currentDeferred"
+        },                {
             "fqsen": "\\GuzzleHttp\\Promise\\FulfilledPromise",
             "name": "FulfilledPromise",
             "summary": "A\u0020promise\u0020that\u0020has\u0020been\u0020fulfilled.",
@@ -5696,6 +5731,16 @@ Search.appendIndex(
             "summary": "Call\u0020a\u0020stack\u0020of\u0020handlers\u0020using\u0020a\u0020specific\u0020callback\u0020index\u0020and\u0020value.",
             "url": "classes/GuzzleHttp-Promise-Promise.html#method_callHandler"
         },                {
+            "fqsen": "\\GuzzleHttp\\Promise\\Promise\u003A\u003AnestWaitList\u0028\u0029",
+            "name": "nestWaitList",
+            "summary": "",
+            "url": "classes/GuzzleHttp-Promise-Promise.html#method_nestWaitList"
+        },                {
+            "fqsen": "\\GuzzleHttp\\Promise\\Promise\u003A\u003AflattenWaitList\u0028\u0029",
+            "name": "flattenWaitList",
+            "summary": "",
+            "url": "classes/GuzzleHttp-Promise-Promise.html#method_flattenWaitList"
+        },                {
             "fqsen": "\\GuzzleHttp\\Promise\\Promise\u003A\u003AwaitIfPending\u0028\u0029",
             "name": "waitIfPending",
             "summary": "",
@@ -5710,6 +5755,11 @@ Search.appendIndex(
             "name": "invokeWaitList",
             "summary": "",
             "url": "classes/GuzzleHttp-Promise-Promise.html#method_invokeWaitList"
+        },                {
+            "fqsen": "\\GuzzleHttp\\Promise\\Promise\u003A\u003AWAIT_LIST_LIMIT",
+            "name": "WAIT_LIST_LIMIT",
+            "summary": "",
+            "url": "classes/GuzzleHttp-Promise-Promise.html#constant_WAIT_LIST_LIMIT"
         },                {
             "fqsen": "\\GuzzleHttp\\Promise\\Promise\u003A\u003A\u0024state",
             "name": "state",
@@ -6030,6 +6080,11 @@ Search.appendIndex(
             "name": "triggerNonIterableDeprecation",
             "summary": "",
             "url": "classes/GuzzleHttp-Promise-Utils.html#method_triggerNonIterableDeprecation"
+        },                {
+            "fqsen": "\\GuzzleHttp\\Promise\\Utils\u003A\u003AkeyByPosition\u0028\u0029",
+            "name": "keyByPosition",
+            "summary": "",
+            "url": "classes/GuzzleHttp-Promise-Utils.html#method_keyByPosition"
         },                {
             "fqsen": "\\GuzzleHttp\\Psr7\\AppendStream",
             "name": "AppendStream",
@@ -52491,6 +52546,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Symfony-Component-Config-Definition-Builder-StringNodeDefinition.html#method___construct"
         },                {
+            "fqsen": "\\Symfony\\Component\\Config\\Definition\\Builder\\StringNodeDefinition\u003A\u003AdefaultValue\u0028\u0029",
+            "name": "defaultValue",
+            "summary": "Sets\u0020the\u0020default\u0020value.",
+            "url": "classes/Symfony-Component-Config-Definition-Builder-StringNodeDefinition.html#method_defaultValue"
+        },                {
             "fqsen": "\\Symfony\\Component\\Config\\Definition\\Builder\\StringNodeDefinition\u003A\u003AinstantiateNode\u0028\u0029",
             "name": "instantiateNode",
             "summary": "",
@@ -53095,6 +53155,11 @@ Search.appendIndex(
             "name": "normalizeValue",
             "summary": "Normalizes\u0020the\u0020value.",
             "url": "classes/Symfony-Component-Config-Definition-PrototypedArrayNode.html#method_normalizeValue"
+        },                {
+            "fqsen": "\\Symfony\\Component\\Config\\Definition\\PrototypedArrayNode\u003A\u003AvalidateType\u0028\u0029",
+            "name": "validateType",
+            "summary": "Validates\u0020the\u0020type\u0020of\u0020a\u0020Node.",
+            "url": "classes/Symfony-Component-Config-Definition-PrototypedArrayNode.html#method_validateType"
         },                {
             "fqsen": "\\Symfony\\Component\\Config\\Definition\\PrototypedArrayNode\u003A\u003AmergeValues\u0028\u0029",
             "name": "mergeValues",
@@ -53825,6 +53890,11 @@ Search.appendIndex(
             "name": "getIterator",
             "summary": "",
             "url": "classes/Symfony-Component-Config-Resource-GlobResource.html#method_getIterator"
+        },                {
+            "fqsen": "\\Symfony\\Component\\Config\\Resource\\GlobResource\u003A\u003Awalk\u0028\u0029",
+            "name": "walk",
+            "summary": "",
+            "url": "classes/Symfony-Component-Config-Resource-GlobResource.html#method_walk"
         },                {
             "fqsen": "\\Symfony\\Component\\Config\\Resource\\GlobResource\u003A\u003AcomputeHash\u0028\u0029",
             "name": "computeHash",
@@ -58056,10 +58126,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Symfony-Component-Console-Helper-Table.html#property_tagStyles"
         },                {
-            "fqsen": "\\Symfony\\Component\\Console\\Helper\\Table\u003A\u003A\u0024rowspanLines",
-            "name": "rowspanLines",
+            "fqsen": "\\Symfony\\Component\\Console\\Helper\\Table\u003A\u003A\u0024cellLines",
+            "name": "cellLines",
             "summary": "",
-            "url": "classes/Symfony-Component-Console-Helper-Table.html#property_rowspanLines"
+            "url": "classes/Symfony-Component-Console-Helper-Table.html#property_cellLines"
         },                {
             "fqsen": "\\Symfony\\Component\\Console\\Helper\\Table\u003A\u003A\u0024displayOrientation",
             "name": "displayOrientation",
@@ -60405,6 +60475,11 @@ Search.appendIndex(
             "name": "originalHandlers",
             "summary": "",
             "url": "classes/Symfony-Component-Console-SignalRegistry-SignalRegistry.html#property_originalHandlers"
+        },                {
+            "fqsen": "\\Symfony\\Component\\Console\\SignalRegistry\\SignalRegistry\u003A\u003A\u0024alarmScheduled",
+            "name": "alarmScheduled",
+            "summary": "",
+            "url": "classes/Symfony-Component-Console-SignalRegistry-SignalRegistry.html#property_alarmScheduled"
         },                {
             "fqsen": "\\Symfony\\Component\\Console\\SingleCommandApplication",
             "name": "SingleCommandApplication",
@@ -64501,6 +64576,11 @@ Search.appendIndex(
             "summary": "Returns\u0020the\u0020byte\u0020offset\u0020of\u0020the\u0020first\u0020occurrence\u0020of\u0020\u0024needle\u0020in\u0020\u0024haystack\u0020and\u0020sets\u0020\u0024length\u0020to\u0020its\u0020length\u0020in\u0020bytes.",
             "url": "classes/Symfony-Component-String-UnicodeString.html#method_search"
         },                {
+            "fqsen": "\\Symfony\\Component\\String\\UnicodeString\u003A\u003AsearchFrom\u0028\u0029",
+            "name": "searchFrom",
+            "summary": "Returns\u0020the\u0020byte\u0020offset\u0020of\u0020the\u0020first\u0020occurrence\u0020of\u0020\u0024needle\u0020in\u0020\u0024haystack,\u0020starting\u0020at\u0020byte\u0020\u0024offset,\u0020and\u0020sets\u0020\u0024length\u0020to\u0020its\u0020length\u0020in\u0020bytes.",
+            "url": "classes/Symfony-Component-String-UnicodeString.html#method_searchFrom"
+        },                {
             "fqsen": "\\Symfony\\Component\\Yaml\\Command\\LintCommand",
             "name": "LintCommand",
             "summary": "Validates\u0020YAML\u0020files\u0020syntax\u0020and\u0020outputs\u0020encountered\u0020errors.",
@@ -65075,11 +65155,6 @@ Search.appendIndex(
             "name": "replacedLines",
             "summary": "",
             "url": "classes/Symfony-Component-Yaml-Parser.html#property_replacedLines"
-        },                {
-            "fqsen": "\\Symfony\\Component\\Yaml\\Parser\u003A\u003A\u0024commentIndentations",
-            "name": "commentIndentations",
-            "summary": "",
-            "url": "classes/Symfony-Component-Yaml-Parser.html#property_commentIndentations"
         },                {
             "fqsen": "\\Symfony\\Component\\Yaml\\Tag\\TaggedValue",
             "name": "TaggedValue",

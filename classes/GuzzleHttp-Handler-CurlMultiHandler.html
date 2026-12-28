@@ -978,6 +978,13 @@ were created from inside a cURL callback.</dd>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/GuzzleHttp-Handler-CurlMultiHandler.html#method_hasOnlyDelayedTransfers">hasOnlyDelayedTransfers()</a>
+    <span>
+                                &nbsp;: bool    </span>
+</dt>
+<dd>The last cURL count can include pushes and miss newly attached transfers.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/GuzzleHttp-Handler-CurlMultiHandler.html#method_hasRequest">hasRequest()</a>
     <span>
                                 &nbsp;: bool    </span>
@@ -1047,7 +1054,7 @@ applied after the mode&#039;s own decision.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/GuzzleHttp-Handler-CurlMultiHandler.html#method_removeHandleFromMulti">removeHandleFromMulti()</a>
     <span>
-                                &nbsp;: void    </span>
+                                &nbsp;: bool    </span>
 </dt>
 <dd>Removes a transfer from the multi handle under the native execution
 guard: removing a still-running transfer performs a final progress
@@ -1779,8 +1786,8 @@ because a completion callback can re-enter tick().</p>
      = <span class="phpdocumentor-signature__default-value">0</span></code>
 
     
-        <section class="phpdocumentor-description"><p>Depth of nested guarded native operations (execution and
-handle removal, both of which can run user callbacks). A
+        <section class="phpdocumentor-description"><p>Depth of nested guarded native operations (execution, handle
+removal and closing, all of which can run user callbacks). A
 callback can re-enter tick(), and the nested frame must not
 clear the outer frame's guard; deferred work stays parked
 until the outermost frame unwinds.</p>
@@ -2218,7 +2225,7 @@ corresponding values for curl_multi_setopt()</li>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">350</span>
+    <span class="phpdocumentor-element-found-in__line">356</span>
 
     </aside>
 
@@ -2273,7 +2280,7 @@ corresponding values for curl_multi_setopt()</li>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1085</span>
+    <span class="phpdocumentor-element-found-in__line">1094</span>
 
     </aside>
 
@@ -2308,7 +2315,7 @@ corresponding values for curl_multi_setopt()</li>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">923</span>
+    <span class="phpdocumentor-element-found-in__line">932</span>
 
     </aside>
 
@@ -2343,7 +2350,7 @@ corresponding values for curl_multi_setopt()</li>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">730</span>
+    <span class="phpdocumentor-element-found-in__line">736</span>
 
     </aside>
 
@@ -2401,7 +2408,7 @@ corresponding values for curl_multi_setopt()</li>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">655</span>
+    <span class="phpdocumentor-element-found-in__line">661</span>
 
     </aside>
 
@@ -2445,7 +2452,7 @@ corresponding values for curl_multi_setopt()</li>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">783</span>
+    <span class="phpdocumentor-element-found-in__line">790</span>
 
     </aside>
 
@@ -2489,7 +2496,7 @@ corresponding values for curl_multi_setopt()</li>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1155</span>
+    <span class="phpdocumentor-element-found-in__line">1164</span>
 
     </aside>
 
@@ -2533,7 +2540,7 @@ corresponding values for curl_multi_setopt()</li>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">526</span>
+    <span class="phpdocumentor-element-found-in__line">532</span>
 
     </aside>
 
@@ -2602,7 +2609,7 @@ connection.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">746</span>
+    <span class="phpdocumentor-element-found-in__line">752</span>
 
     </aside>
 
@@ -2648,7 +2655,7 @@ differs from the one the multi handle&#039;s cache may already hold.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1293</span>
+    <span class="phpdocumentor-element-found-in__line">1302</span>
 
     </aside>
 
@@ -2713,7 +2720,7 @@ entry when given.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1344</span>
+    <span class="phpdocumentor-element-found-in__line">1353</span>
 
     </aside>
 
@@ -2764,7 +2771,7 @@ entry when given.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1321</span>
+    <span class="phpdocumentor-element-found-in__line">1330</span>
 
     </aside>
 
@@ -2808,7 +2815,7 @@ entry when given.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">710</span>
+    <span class="phpdocumentor-element-found-in__line">716</span>
 
     </aside>
 
@@ -2846,7 +2853,7 @@ entry when given.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">609</span>
+    <span class="phpdocumentor-element-found-in__line">615</span>
 
     </aside>
 
@@ -2884,7 +2891,7 @@ entry when given.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1238</span>
+    <span class="phpdocumentor-element-found-in__line">1247</span>
 
     </aside>
 
@@ -2947,7 +2954,7 @@ entry when given.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1192</span>
+    <span class="phpdocumentor-element-found-in__line">1201</span>
 
     </aside>
 
@@ -3011,7 +3018,7 @@ easy handle exactly once and preserving the original failure.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1439</span>
+    <span class="phpdocumentor-element-found-in__line">1474</span>
 
     </aside>
 
@@ -3052,7 +3059,7 @@ transfer&#039;s full select timeout.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1036</span>
+    <span class="phpdocumentor-element-found-in__line">1045</span>
 
     </aside>
 
@@ -3103,7 +3110,7 @@ transfer&#039;s full select timeout.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1117</span>
+    <span class="phpdocumentor-element-found-in__line">1126</span>
 
     </aside>
 
@@ -3170,7 +3177,7 @@ ID by the time the loop stopped</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1212</span>
+    <span class="phpdocumentor-element-found-in__line">1221</span>
 
     </aside>
 
@@ -3232,7 +3239,7 @@ ID, which only matters when no transfer was left to fail</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1052</span>
+    <span class="phpdocumentor-element-found-in__line">1061</span>
 
     </aside>
 
@@ -3268,7 +3275,7 @@ busy executing transfers or removing a handle.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1253</span>
+    <span class="phpdocumentor-element-found-in__line">1262</span>
 
     </aside>
 
@@ -3304,7 +3311,7 @@ were created from inside a cURL callback.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">683</span>
+    <span class="phpdocumentor-element-found-in__line">689</span>
 
     </aside>
 
@@ -3352,7 +3359,7 @@ were created from inside a cURL callback.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">623</span>
+    <span class="phpdocumentor-element-found-in__line">629</span>
 
     </aside>
 
@@ -3392,6 +3399,45 @@ were created from inside a cURL callback.</p>
             -private
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_hasOnlyDelayedTransfers">
+        hasOnlyDelayedTransfers()
+        <a href="classes/GuzzleHttp-Handler-CurlMultiHandler.html#method_hasOnlyDelayedTransfers" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">1462</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">The last cURL count can include pushes and miss newly attached transfers.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">hasOnlyDelayedTransfers</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">bool</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_hasRequest">
         hasRequest()
         <a href="classes/GuzzleHttp-Handler-CurlMultiHandler.html#method_hasRequest" class="headerlink"><i class="fas fa-link"></i></a>
@@ -3400,7 +3446,7 @@ were created from inside a cURL callback.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1146</span>
+    <span class="phpdocumentor-element-found-in__line">1155</span>
 
     </aside>
 
@@ -3458,7 +3504,7 @@ reused the ID.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">839</span>
+    <span class="phpdocumentor-element-found-in__line">848</span>
 
     </aside>
 
@@ -3502,7 +3548,7 @@ reused the ID.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">854</span>
+    <span class="phpdocumentor-element-found-in__line">863</span>
 
     </aside>
 
@@ -3546,7 +3592,7 @@ reused the ID.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">875</span>
+    <span class="phpdocumentor-element-found-in__line">884</span>
 
     </aside>
 
@@ -3590,7 +3636,7 @@ reused the ID.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1378</span>
+    <span class="phpdocumentor-element-found-in__line">1405</span>
 
     </aside>
 
@@ -3624,7 +3670,7 @@ reused the ID.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">870</span>
+    <span class="phpdocumentor-element-found-in__line">879</span>
 
     </aside>
 
@@ -3672,7 +3718,7 @@ reused the ID.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">638</span>
+    <span class="phpdocumentor-element-found-in__line">644</span>
 
     </aside>
 
@@ -3723,7 +3769,7 @@ reused the ID.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">450</span>
+    <span class="phpdocumentor-element-found-in__line">456</span>
 
     </aside>
 
@@ -3784,7 +3830,7 @@ applied after the mode&#039;s own decision.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">814</span>
+    <span class="phpdocumentor-element-found-in__line">821</span>
 
     </aside>
 
@@ -3835,7 +3881,7 @@ applied after the mode&#039;s own decision.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">827</span>
+    <span class="phpdocumentor-element-found-in__line">836</span>
 
     </aside>
 
@@ -3845,7 +3891,7 @@ update that can run a user progress callback.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">removeHandleFromMulti</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">resource|<abbr title="\CurlHandle">CurlHandle</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$handle</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">removeHandleFromMulti</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">resource|<abbr title="\CurlHandle">CurlHandle</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$handle</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -3866,7 +3912,15 @@ update that can run a user progress callback.</p>
 
         
     
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">bool</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Whether libcurl detached the transfer</p>
+</section>
+
+            </section>
+
 </article>
                     <article
         class="phpdocumentor-element
@@ -3882,7 +3936,7 @@ update that can run a user progress callback.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1451</span>
+    <span class="phpdocumentor-element-found-in__line">1486</span>
 
     </aside>
 
@@ -3924,7 +3978,7 @@ update that can run a user progress callback.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">933</span>
+    <span class="phpdocumentor-element-found-in__line">942</span>
 
     </aside>
 
@@ -3978,7 +4032,7 @@ request that reused its native handle ID.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1011</span>
+    <span class="phpdocumentor-element-found-in__line">1020</span>
 
     </aside>
 
@@ -4013,7 +4067,7 @@ request that reused its native handle ID.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1464</span>
+    <span class="phpdocumentor-element-found-in__line">1499</span>
 
     </aside>
 
@@ -4051,7 +4105,7 @@ request that reused its native handle ID.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">591</span>
+    <span class="phpdocumentor-element-found-in__line">597</span>
 
     </aside>
 
@@ -4095,7 +4149,7 @@ request that reused its native handle ID.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">895</span>
+    <span class="phpdocumentor-element-found-in__line">904</span>
 
     </aside>
 
@@ -4139,7 +4193,7 @@ request that reused its native handle ID.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php"><a href="files/vendor-guzzlehttp-guzzle-src-handler-curlmultihandler.html"><abbr title="vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php">CurlMultiHandler.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">900</span>
+    <span class="phpdocumentor-element-found-in__line">909</span>
 
     </aside>
 
@@ -4253,6 +4307,7 @@ request that reused its native handle ID.</p>
                                             <li class=""><a href="classes/GuzzleHttp-Handler-CurlMultiHandler.html#method_flushDeferredAdds">flushDeferredAdds()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Handler-CurlMultiHandler.html#method_formatCurlMultiOption">formatCurlMultiOption()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Handler-CurlMultiHandler.html#method_hasConnectionCapOption">hasConnectionCapOption()</a></li>
+                                            <li class=""><a href="classes/GuzzleHttp-Handler-CurlMultiHandler.html#method_hasOnlyDelayedTransfers">hasOnlyDelayedTransfers()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Handler-CurlMultiHandler.html#method_hasRequest">hasRequest()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Handler-CurlMultiHandler.html#method_isolateFromForeignActiveProxyTunnel">isolateFromForeignActiveProxyTunnel()</a></li>
                                             <li class=""><a href="classes/GuzzleHttp-Handler-CurlMultiHandler.html#method_isolateProxyTunnelTransfer">isolateProxyTunnelTransfer()</a></li>
