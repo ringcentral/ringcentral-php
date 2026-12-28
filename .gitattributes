@@ -7,6 +7,7 @@ demo/ export-ignore
 CONTRIBUTING.md export-ignore
 create-phar.php export-ignore
 Dockerfile export-ignore
+scripts/test-docker.sh export-ignore
 index.php export-ignore
 Makefile export-ignore
 phpunit.xml export-ignore

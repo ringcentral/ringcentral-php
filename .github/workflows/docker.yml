@@ -1,0 +1,28 @@
+name: Test SDK Docker image
+
+on:
+  push:
+    paths:
+      - Dockerfile
+      - scripts/test-docker.sh
+      - .github/workflows/docker.yml
+  pull_request:
+    paths:
+      - Dockerfile
+      - scripts/test-docker.sh
+      - .github/workflows/docker.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build the image and test the SDK inside it
+        run: bash scripts/test-docker.sh
